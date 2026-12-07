@@ -19,7 +19,7 @@ export function CTASection({
             <p className="max-w-md text-lg text-white/70">{body}</p>
             <div className="flex flex-wrap gap-3">
               <Button href="/contact" variant="dark">Start your project</Button>
-              <a href={`mailto:${site.email}`} className="inline-flex items-center rounded-full border border-white/20 px-6 py-3.5 text-sm font-medium text-white/85 transition hover:border-red hover:text-white">
+              <a href={`mailto:${site.email}`} className="btn-glass inline-flex items-center rounded-full border px-6 py-3.5 text-sm font-medium text-white/85 hover:text-white">
                 {site.email}
               </a>
             </div>

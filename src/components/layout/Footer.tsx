@@ -23,7 +23,7 @@ const socialIcons: Record<string, React.ReactNode> = {
 function FooterLink({ href, children, code }: { href: string; children: React.ReactNode; code?: string }) {
   return (
     <Link href={href} className="group inline-flex items-center gap-2 py-1 text-white/65 transition-colors hover:text-white">
-      {code && <span className="font-mono text-[10px] text-white/30 transition-colors group-hover:text-red">{code}</span>}
+      {code && <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-white/30 transition-colors group-hover:text-red">{code}</span>}
       <span className="relative">
         {children}
         <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-red transition-transform duration-500 ease-out-expo group-hover:scale-x-100" />
@@ -64,7 +64,7 @@ export function Footer() {
                 <span className="absolute -bottom-1.5 left-0 h-[2px] w-full bg-white/15" />
                 <span className="absolute -bottom-1.5 left-0 h-[2px] w-full origin-left scale-x-0 bg-red transition-transform duration-700 ease-out-expo group-hover:scale-x-100" />
               </span>
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-white/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-transparent group-hover:btn-3d">
+              <span className="btn-glass grid h-11 w-11 shrink-0 place-items-center rounded-full border transition-all duration-500 group-hover:rotate-45 group-hover:btn-3d">
                 <ArrowUpRight className="h-5 w-5" />
               </span>
             </a>
@@ -74,7 +74,7 @@ export function Footer() {
             <StudioClocks studios={studios} />
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button href="/contact">Start a project</Button>
-              <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="rounded-full border border-white/15 px-5 py-3.5 text-sm text-white/75 transition hover:border-red hover:text-white">
+              <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="btn-glass rounded-full border px-5 py-3.5 text-sm text-white/75 hover:text-white">
                 {site.phone}
               </a>
             </div>
@@ -95,7 +95,7 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/60 transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:text-white hover:btn-3d"
+                    className="btn-glass grid h-11 w-11 place-items-center rounded-full border text-white/60 hover:-translate-y-1 hover:text-white hover:btn-3d"
                   >
                     <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden>
                       {socialIcons[s.label]}
@@ -105,19 +105,19 @@ export function Footer() {
               ))}
             </ul>
           </div>
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-3">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Company</p>
-              <ul className="mt-5 space-y-2 text-sm">
+              <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-1">
                 {mainNav.map((n) => (
                   <li key={n.href}><FooterLink href={n.href}>{n.label}</FooterLink></li>
                 ))}
                 <li><FooterLink href="/contact">Contact</FooterLink></li>
               </ul>
             </div>
-            <div className="col-span-1 sm:col-span-2">
+            <div className="sm:col-span-2">
               <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Services</p>
-              <ul className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
+              <ul className="mt-5 grid gap-2 text-sm min-[420px]:grid-cols-2 sm:gap-x-6">
                 {categories.map((c) => (
                   <li key={c.slug}><FooterLink href={`/services/${c.slug}`} code={categoryCode(c.slug)}>{c.name}</FooterLink></li>
                 ))}

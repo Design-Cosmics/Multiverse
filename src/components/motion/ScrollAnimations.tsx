@@ -46,33 +46,47 @@ export function ScrollAnimations() {
     let raf = 0;
     const started = performance.now();
     // GSAP writes inline styles; doing that before React has hydrated a node causes a mismatch.
-    // Wait until every animated node carries React's fiber key (or 4s, as a safety net).
+    // Wait until every animated node carries React's fiber key (or 3s, before the CSS failsafe in globals.css kicks in).
     const targets = () => Array.from(document.querySelectorAll("[data-reveal],[data-split],[data-parallax],[data-depth]"));
     const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber"));
     const waitForHydration = () => {
-      if (targets().every(hydrated) || performance.now() - started > 4000) setup();
+      if (targets().every(hydrated) || performance.now() - started > 3000) safeSetup();
       else raf = requestAnimationFrame(waitForHydration);
     };
+    // If anything goes wrong, drop the hidden-until-animated state so no content stays invisible.
+    const safeSetup = () => {
+      try {
+        setup();
+      } catch (err) {
+        document.documentElement.classList.remove("js");
+        console.error(err);
+      }
+    };
     const setup = () => {
+    // Tells the CSS failsafe that animations have taken over.
+    document.documentElement.classList.add("motion-ready");
+    // Phones: start reveals just before content reaches the screen, with shorter, smaller moves.
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const k = mobile ? 0.6 : 1;
     ctx = gsap.context(() => {
       const from: Record<string, gsap.TweenVars> = {
-        up: { y: 48, opacity: 0 },
+        up: { y: 48 * k, opacity: 0 },
         fade: { opacity: 0 },
-        scale: { scale: 0.94, opacity: 0, y: 24 },
-        left: { x: -48, opacity: 0 },
+        scale: { scale: 0.94, opacity: 0, y: 24 * k },
+        left: { x: -48 * k, opacity: 0 },
         // Perspective entrance: the element swings up from below like a panel rising into place.
-        tilt: { y: 90, rotateX: 24, opacity: 0, transformPerspective: 1200, transformOrigin: "50% 100%" },
+        tilt: { y: 90 * k, rotateX: 24 * k, opacity: 0, transformPerspective: 1200, transformOrigin: "50% 100%" },
       };
 
       ScrollTrigger.batch("[data-reveal]", {
-        start: "top 88%",
+        start: mobile ? "top 100%" : "top 88%",
         once: true,
         onEnter: (els) => {
           els.forEach((el, i) => {
             const kind = (el as HTMLElement).dataset.reveal || "up";
             gsap.fromTo(el, from[kind] ?? from.up, {
               x: 0, y: 0, scale: 1, rotateX: 0, opacity: 1,
-              duration: 1.1, ease: "expo.out", delay: i * 0.08 + Number((el as HTMLElement).dataset.delay || 0),
+              duration: mobile ? 0.7 : 1.1, ease: "expo.out", delay: i * (mobile ? 0.05 : 0.08) + Number((el as HTMLElement).dataset.delay || 0),
             });
           });
         },
@@ -80,9 +94,9 @@ export function ScrollAnimations() {
 
       gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
         gsap.to(el.querySelectorAll(".split-line > span"), {
-          y: 0, duration: 1.2, ease: "expo.out", stagger: 0.09,
+          y: 0, duration: mobile ? 0.85 : 1.2, ease: "expo.out", stagger: mobile ? 0.06 : 0.09,
           delay: Number(el.dataset.delay || 0),
-          scrollTrigger: { trigger: el, start: "top 90%", once: true },
+          scrollTrigger: { trigger: el, start: mobile ? "top 100%" : "top 90%", once: true },
         });
       });
 

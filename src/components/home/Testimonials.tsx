@@ -55,7 +55,7 @@ export function Testimonials({ items }: { items: T[] }) {
           ))}
         </div>
         <div className="flex gap-2">
-          <button onClick={() => go(-1)} aria-label="Previous testimonial" className="grid h-12 w-12 place-items-center rounded-full border border-white/15 text-white transition hover:border-red hover:bg-red/10">
+          <button onClick={() => go(-1)} aria-label="Previous testimonial" className="btn-glass grid h-12 w-12 place-items-center rounded-full border text-white">
             <ArrowLeft className="h-4 w-4" />
           </button>
           <button onClick={() => go(1)} aria-label="Next testimonial" className="grid h-12 w-12 place-items-center btn-3d rounded-full text-white">

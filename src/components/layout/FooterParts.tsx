@@ -91,7 +91,7 @@ export function BackToTop() {
       className="group inline-flex items-center gap-3 text-xs text-white/50 transition-colors hover:text-white"
     >
       Back to top
-      <span className="grid h-9 w-9 place-items-center rounded-full border border-white/15 transition-all duration-500 group-hover:btn-3d group-hover:border-transparent">
+      <span className="btn-glass grid h-9 w-9 place-items-center rounded-full border transition-all duration-500 group-hover:btn-3d">
         <ArrowUp className="h-4 w-4 transition-transform duration-500 group-hover:-translate-y-0.5" />
       </span>
     </button>

@@ -137,7 +137,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Services involved</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {serviceLinks.map(({ category, service }) => (
-                <li key={service.slug}><Link href={`/services/${category.slug}/${service.slug}`} className="inline-flex items-center gap-1 rounded-full border border-white/15 px-4 py-2 text-sm hover:border-red hover:text-red">{service.name} <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
+                <li key={service.slug}><Link href={`/services/${category.slug}/${service.slug}`} className="btn-glass inline-flex items-center gap-1 rounded-full border px-4 py-2 text-sm hover:text-white">{service.name} <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
               ))}
             </ul>
           </div>

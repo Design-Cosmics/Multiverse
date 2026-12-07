@@ -44,7 +44,7 @@ export function AnimatedWordmark({ className, priority }: { className?: string; 
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
       draggable={false}
-      className={clsx("h-auto w-auto select-none", className)}
+      className={clsx("w-auto select-none", className)}
     />
   );
 }

@@ -59,7 +59,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
           <div
             className={clsx(
               "flex h-16 items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:px-6",
-              scrolled || mega ? "glass bg-ink/70 shadow-2xl shadow-black/40" : "border border-transparent",
+              scrolled || mega ? "glass !bg-ink/80 backdrop-blur-xl backdrop-saturate-150 shadow-2xl shadow-black/40" : "border border-transparent",
             )}
           >
             <Logo />

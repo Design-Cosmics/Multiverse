@@ -35,7 +35,7 @@ type ButtonProps = {
 export function Button({ href, children, variant = "primary", className, arrow = true }: ButtonProps) {
   const styles = {
     primary: "btn-3d text-white",
-    ghost: "border border-white/15 text-white hover:border-white/40 hover:bg-white/5",
+    ghost: "btn-glass border text-white",
     light: "bg-white/90 text-ink hover:btn-3d hover:text-white",
     dark: "btn-3d text-white",
   }[variant];

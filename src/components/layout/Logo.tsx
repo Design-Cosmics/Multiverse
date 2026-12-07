@@ -33,7 +33,7 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
 export function Logo() {
   return (
     <Link href="/" className="group flex items-center" aria-label={`${site.name} home`}>
-      <Wordmark priority className="h-10 transition-opacity duration-300 group-hover:opacity-80 sm:h-11" />
+      <Wordmark priority className="h-12 transition-opacity duration-300 group-hover:opacity-80 sm:h-14" />
     </Link>
   );
 }
