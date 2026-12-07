@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, Check } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
+import { ServiceVisual } from "@/components/three/services/ServiceVisual";
 import { CTASection } from "@/components/sections/CTASection";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ProjectCard } from "@/components/sections/ProjectCard";
@@ -56,6 +57,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
           { label: s.name, href },
         ]}
         eyebrow={<Pill>{categoryCode(c.slug)}.{String(idx + 1).padStart(2, "0")} · {s.name}</Pill>}
+        visual={<ServiceVisual slug={c.slug} className="h-full w-full" />}
         lines={s.headline.split(" ").reduce<string[]>((lines, w) => {
           const last = lines[lines.length - 1];
           if (last && (last + " " + w).length <= 18) lines[lines.length - 1] = last + " " + w;

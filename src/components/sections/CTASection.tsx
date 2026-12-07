@@ -9,7 +9,7 @@ export function CTASection({
   return (
     <section className="relative overflow-hidden bg-ink py-10 sm:py-16">
       <Container>
-        <div className="noise relative isolate overflow-hidden rounded-[2rem] border border-red/20 bg-gradient-to-br from-[#3d0a11] via-[#1e070a] to-ink px-6 py-20 sm:px-14 sm:py-28">
+        <div data-depth className="glass-anim noise relative isolate overflow-hidden rounded-[2rem] border border-red/20 bg-gradient-to-br from-[#3d0a11] via-[#1e070a] to-ink px-6 py-20 sm:px-14 sm:py-28">
           <div className="grid-texture absolute inset-0 -z-10 opacity-50" />
           <div className="absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full border-[60px] border-red/10" data-parallax="0.2" />
           <div className="absolute -bottom-52 right-40 -z-10 h-[26rem] w-[26rem] rounded-full bg-red-deep/40 blur-3xl" />

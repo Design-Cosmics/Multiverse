@@ -70,7 +70,7 @@ export function BriefForm({ groups }: { groups: Group[] }) {
   const err = (k: string) => errors[k] && <p className="mt-2 text-sm text-red-soft" role="alert">{errors[k]}</p>;
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-3xl border border-white/10 bg-ink-2/70 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-10">
+    <form onSubmit={submit} noValidate className="glass-anim rounded-3xl border border-white/10 bg-ink-2/70 p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-10">
       {/* progress */}
       <ol className="mb-10 grid grid-cols-3 gap-3">
         {steps.map((s, i) => (

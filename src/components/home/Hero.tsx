@@ -1,44 +1,66 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
-import { useRef, useState } from "react";
-import { useWebGL } from "@/lib/webgl";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { motion } from "framer-motion";
+import { ArrowDown } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Button, Container } from "@/components/ui/primitives";
-import type { Orb } from "@/components/three/HeroScene";
+import { useNearViewport, useQuality } from "@/components/three/core/quality";
 
-const HeroScene = dynamic(() => import("@/components/three/HeroScene"), { ssr: false });
-
-export type HeroOrb = Orb & { code: string; name: string };
+const HeroScene = dynamic(() => import("@/components/three/hero/HeroScene"), { ssr: false });
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
+/** Shown when WebGL is unavailable or the visitor prefers reduced motion. */
+function StaticVisual() {
+  return (
+    <div aria-hidden className="absolute inset-0 overflow-hidden">
+      <div className="absolute right-[-8%] top-1/2 aspect-square w-[min(70vw,760px)] -translate-y-1/2 lg:right-[4%]">
+        <div className="absolute inset-[18%] rounded-full bg-[radial-gradient(circle_at_35%_30%,#ffd9dc_0%,#d4202e_18%,#5c0910_48%,#0b0506_72%)] shadow-[0_0_120px_rgba(212,32,46,0.35)]" />
+        <div className="absolute inset-[6%] rounded-full border border-white/25 [transform:rotateX(70deg)]" />
+        <div className="absolute inset-0 rounded-full border border-white/10 [transform:rotateY(65deg)_rotateX(20deg)]" />
+        <div className="absolute inset-[12%] rounded-full border border-red/50 [transform:rotateX(60deg)_rotateY(30deg)]" />
+      </div>
+    </div>
+  );
+}
 
-export function Hero({ orbs }: { orbs: HeroOrb[] }) {
-  const router = useRouter();
-  const [hovered, setHovered] = useState<string | null>(null);
+export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const webgl = useWebGL();
-  const active = orbs.find((o) => o.slug === hovered);
+  const scroll = useRef(0);
+  const quality = useQuality();
+  const { mounted, visible } = useNearViewport(sectionRef, "0px");
+
+  // Scroll progress through the hero drives the camera dolly and the scene transform.
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    gsap.registerPlugin(ScrollTrigger);
+    const st = ScrollTrigger.create({
+      trigger: el,
+      start: "top top",
+      end: "bottom top",
+      onUpdate: (self) => {
+        scroll.current = self.progress;
+      },
+    });
+    return () => st.kill();
+  }, []);
 
   return (
     <section ref={sectionRef} className="noise relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink pt-28">
-      {/* atmosphere */}
-      <div className="grid-texture absolute inset-0 -z-20" />
-      <div className="absolute left-1/2 top-[38%] -z-20 h-[70vmax] w-[70vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(142,15,26,0.3),transparent_60%)]" />
-
-      {/* 3D */}
-      <div className="absolute inset-x-0 bottom-0 top-[42%] -z-10 opacity-70 lg:inset-y-0 lg:left-[38%] lg:right-0 lg:top-0 lg:opacity-100">
-        {webgl ? (
-          <HeroScene orbs={orbs} eventSource={sectionRef} onHover={setHovered} onSelect={(slug) => router.push(`/services/${slug}`)} />
-        ) : (
-          <div className="absolute right-[10%] top-1/3 h-72 w-72 rounded-full bg-red/40 blur-3xl" />
-        )}
+      {/* 3D stage: full bleed, the structure sits right of the copy on wide screens */}
+      <div className="absolute inset-0 -z-10 opacity-40 lg:opacity-100">
+        {quality === "off" ? (
+          <StaticVisual />
+        ) : mounted ? (
+          <HeroScene quality={quality} scroll={scroll} visible={visible} eventSource={sectionRef} />
+        ) : null}
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-ink to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[55%] bg-gradient-to-r from-ink via-ink/70 to-transparent lg:block" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[50%] bg-gradient-to-r from-ink/90 via-ink/40 to-transparent lg:block" />
 
       <Container className="pointer-events-none relative flex flex-1 flex-col justify-center pb-10">
         <motion.p
@@ -87,28 +109,16 @@ export function Hero({ orbs }: { orbs: HeroOrb[] }) {
         </motion.div>
       </Container>
 
-      {/* HUD: reacts to the 3D tiles */}
-      <div className="pointer-events-none absolute bottom-28 right-6 hidden w-72 lg:block xl:right-12">
-        <AnimatePresence mode="wait">
-          {active ? (
-            <motion.div
-              key={active.slug}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              className="glass rounded-2xl p-5"
-            >
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-red">{active.code}</p>
-              <p className="mt-1 text-lg font-semibold">{active.name}</p>
-              <p className="mt-2 flex items-center gap-1 text-sm text-white/60">Click to explore <ArrowUpRight className="h-4 w-4" /></p>
-            </motion.div>
-          ) : (
-            <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="text-right font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
-              Hover a tile · 8 disciplines
-            </motion.p>
-          )}
-        </AnimatePresence>
-      </div>
+      {quality !== "off" ? (
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.6, duration: 1 }}
+          className="pointer-events-none absolute bottom-28 right-6 hidden text-right font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 lg:block xl:right-12"
+        >
+          Move to steer · Click the core
+        </motion.p>
+      ) : null}
 
       <Container className="relative border-t border-white/10">
         <motion.div

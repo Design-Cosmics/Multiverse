@@ -145,3 +145,37 @@ body { font-family: var(--font-sans); }
 }
 
 :focus-visible { outline: 2px solid var(--color-red); outline-offset: 3px; border-radius: 4px; }
+
+/* Animated glass: a slow red light sweeps around the border. */
+@property --glass-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.glass-anim {
+  position: relative;
+}
+.glass-anim::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(from var(--glass-angle), transparent 0deg, rgb(255 74 85 / 0.9) 40deg, rgb(255 255 255 / 0.5) 60deg, transparent 110deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: glass-spin 6s linear infinite;
+}
+@keyframes glass-spin {
+  to {
+    --glass-angle: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-anim::before {
+    animation: none;
+  }
+}

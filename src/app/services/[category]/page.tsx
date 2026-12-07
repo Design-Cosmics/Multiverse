@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
+import { ServiceVisual } from "@/components/three/services/ServiceVisual";
 import { CTASection } from "@/components/sections/CTASection";
 import { SectionHeading } from "@/components/sections/SectionHeading";
 import { ProjectCard } from "@/components/sections/ProjectCard";
@@ -44,6 +45,7 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
           </div>
         }
         lines={[c.name]}
+        visual={<ServiceVisual slug={c.slug} className="h-full w-full" />}
         intro={<><span className="block text-2xl font-medium text-white">{c.tagline}.</span><span className="mt-4 block">{c.description}</span></>}
       />
 

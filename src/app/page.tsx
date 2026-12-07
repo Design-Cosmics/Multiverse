@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Counter } from "@/components/motion/Counter";
 import { ArrowUpRight } from "lucide-react";
-import { Hero, type HeroOrb } from "@/components/home/Hero";
-import { ServicesShowcase, type ShowcaseCategory } from "@/components/home/ServicesShowcase";
+import { Hero } from "@/components/home/Hero";
+import { type ShowcaseCategory } from "@/components/home/ServicesShowcase";
+import { ServicesExperience } from "@/components/home/ServicesExperience";
 import { ProcessScroller } from "@/components/home/ProcessScroller";
 import { Testimonials } from "@/components/home/Testimonials";
 import { SectionHeading } from "@/components/sections/SectionHeading";
@@ -11,23 +12,12 @@ import { CTASection } from "@/components/sections/CTASection";
 import { Marquee } from "@/components/sections/Marquee";
 import { Button, Container, Eyebrow } from "@/components/ui/primitives";
 import { categories, categoryCode } from "@/lib/services";
-import { projects, testimonials } from "@/lib/work";
+import { projectHref, projects, testimonials } from "@/lib/work";
+import { WorkShowcase } from "@/components/home/WorkShowcase";
 import { reasons, techGroups } from "@/lib/process";
 import { Tilt } from "@/components/motion/Tilt";
 
-const glyphs: Record<string, string> = {
-  "ai-solutions": "AI",
-  "saas-products": "</>",
-  "website-development": "WWW",
-  "mobile-app-development": "APP",
-  "seo-services": "SEO",
-  "digital-marketing": "ADS",
-  "creative-branding": "UX",
-  operations: "OPS",
-};
-
 export default function HomePage() {
-  const orbs: HeroOrb[] = categories.map((c) => ({ slug: c.slug, label: c.name, glyph: glyphs[c.slug], code: categoryCode(c.slug), name: c.name }));
   const showcase: ShowcaseCategory[] = categories.map((c) => ({
     slug: c.slug,
     code: categoryCode(c.slug),
@@ -40,7 +30,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero orbs={orbs} />
+      <Hero />
 
       {/* Clients / capability ticker */}
       <section className="border-y border-white/10 bg-ink py-8">
@@ -73,8 +63,8 @@ export default function HomePage() {
             intro="From the first line of code to the hundredth campaign, every service is built to plug into the others."
             className="mb-16"
           />
-          <ServicesShowcase categories={showcase} />
         </Container>
+        <ServicesExperience categories={showcase} />
       </section>
 
       {/* Technology — wine section */}
@@ -90,7 +80,7 @@ export default function HomePage() {
           />
           <div className="grid gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
             {techGroups.map((g, i) => (
-              <div key={g.name} data-reveal="up" className="group bg-ink-2/80 p-8 transition-colors duration-500 hover:bg-white/[0.04]">
+              <div key={g.name} data-reveal="tilt" className="group bg-ink-2/80 p-8 transition-colors duration-500 hover:bg-white/[0.04]">
                 <div className="flex items-center justify-between">
                   <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">{String(i + 1).padStart(2, "0")}</p>
                   <span className="h-2 w-2 rounded-full bg-white/15 transition-colors group-hover:bg-red" />
@@ -131,13 +121,28 @@ export default function HomePage() {
             intro="A selection of products we've designed, engineered and grown — with the numbers that mattered to our clients."
             className="mb-16"
           />
-          <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
-            {featured.map((p, i) => (
-              <div key={p.slug} className={i % 2 === 1 ? "md:mt-32" : ""}>
-                <ProjectCard project={p} large />
+          <WorkShowcase
+            projects={featured.map((p) => ({
+              slug: p.slug,
+              cover: p.cover,
+              hue: p.hue,
+              client: p.client,
+              title: p.title,
+              industry: p.industry,
+              year: p.year,
+              href: projectHref(p),
+              metric: p.metric,
+            }))}
+            fallback={
+              <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
+                {featured.map((p, i) => (
+                  <div key={p.slug} className={i % 2 === 1 ? "md:mt-32" : ""}>
+                    <ProjectCard project={p} large />
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            }
+          />
         </Container>
       </section>
 
@@ -170,7 +175,7 @@ export default function HomePage() {
           />
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {reasons.map((r, i) => (
-              <div key={r.title} data-reveal="up">
+              <div key={r.title} data-reveal="tilt">
               <Tilt className="h-full rounded-3xl">
               <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-ink p-8 transition-colors duration-500 hover:border-red/40">
                 <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-red/0 blur-2xl transition-colors duration-700 group-hover:bg-red/25" />

@@ -8,9 +8,11 @@ import { site } from "@/lib/site";
 export type Crumb = { label: string; href: string };
 
 export function PageHero({
-  crumbs, eyebrow, lines, intro, children, aside,
+  crumbs, eyebrow, lines, intro, children, aside, visual,
 }: {
   crumbs: Crumb[]; eyebrow?: ReactNode; lines: ReactNode[]; intro?: ReactNode; children?: ReactNode; aside?: ReactNode;
+  /** Optional 3D/visual panel; switches the header to a two-column layout. */
+  visual?: ReactNode;
 }) {
   const all = [{ label: "Home", href: "/" }, ...crumbs];
   return (
@@ -28,18 +30,34 @@ export function PageHero({
             ))}
           </ol>
         </nav>
-        <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-end">
-          <div>
-            {eyebrow && <div data-reveal="fade" className="mb-6">{eyebrow}</div>}
-            <SplitHeading as="h1" lines={lines} className="text-[clamp(2.8rem,7vw,7rem)]" />
-          </div>
-          {(intro || aside) && (
-            <div data-reveal="up" className="text-lg leading-relaxed text-white/60">
-              {intro}
-              {aside}
+        {visual ? (
+          <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+            <div>
+              {eyebrow && <div data-reveal="fade" className="mb-6">{eyebrow}</div>}
+              <SplitHeading as="h1" lines={lines} className="text-[clamp(2.6rem,5.6vw,5.75rem)]" />
+              {(intro || aside) && (
+                <div data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
+                  {intro}
+                  {aside}
+                </div>
+              )}
             </div>
-          )}
-        </div>
+            <div className="relative -mx-6 h-[340px] sm:h-[420px] lg:-mr-12 lg:ml-0 lg:h-[560px]">{visual}</div>
+          </div>
+        ) : (
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-end">
+            <div>
+              {eyebrow && <div data-reveal="fade" className="mb-6">{eyebrow}</div>}
+              <SplitHeading as="h1" lines={lines} className="text-[clamp(2.8rem,7vw,7rem)]" />
+            </div>
+            {(intro || aside) && (
+              <div data-reveal="up" className="text-lg leading-relaxed text-white/60">
+                {intro}
+                {aside}
+              </div>
+            )}
+          </div>
+        )}
         {children}
       </Container>
       <JsonLd

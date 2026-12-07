@@ -47,7 +47,7 @@ export function ScrollAnimations() {
     const started = performance.now();
     // GSAP writes inline styles; doing that before React has hydrated a node causes a mismatch.
     // Wait until every animated node carries React's fiber key (or 4s, as a safety net).
-    const targets = () => Array.from(document.querySelectorAll("[data-reveal],[data-split],[data-parallax]"));
+    const targets = () => Array.from(document.querySelectorAll("[data-reveal],[data-split],[data-parallax],[data-depth]"));
     const hydrated = (el: Element) => Object.keys(el).some((k) => k.startsWith("__reactFiber"));
     const waitForHydration = () => {
       if (targets().every(hydrated) || performance.now() - started > 4000) setup();
@@ -60,6 +60,8 @@ export function ScrollAnimations() {
         fade: { opacity: 0 },
         scale: { scale: 0.94, opacity: 0, y: 24 },
         left: { x: -48, opacity: 0 },
+        // Perspective entrance: the element swings up from below like a panel rising into place.
+        tilt: { y: 90, rotateX: 24, opacity: 0, transformPerspective: 1200, transformOrigin: "50% 100%" },
       };
 
       ScrollTrigger.batch("[data-reveal]", {
@@ -69,7 +71,7 @@ export function ScrollAnimations() {
           els.forEach((el, i) => {
             const kind = (el as HTMLElement).dataset.reveal || "up";
             gsap.fromTo(el, from[kind] ?? from.up, {
-              x: 0, y: 0, scale: 1, opacity: 1,
+              x: 0, y: 0, scale: 1, rotateX: 0, opacity: 1,
               duration: 1.1, ease: "expo.out", delay: i * 0.08 + Number((el as HTMLElement).dataset.delay || 0),
             });
           });
@@ -82,6 +84,15 @@ export function ScrollAnimations() {
           delay: Number(el.dataset.delay || 0),
           scrollTrigger: { trigger: el, start: "top 90%", once: true },
         });
+      });
+
+      // Scrubbed perspective: large panels lean back and grow into place as they enter the viewport.
+      gsap.utils.toArray<HTMLElement>("[data-depth]").forEach((el) => {
+        gsap.fromTo(
+          el,
+          { rotateX: 16, scale: 0.9, y: 60, transformPerspective: 1400, transformOrigin: "50% 0%" },
+          { rotateX: 0, scale: 1, y: 0, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "top 35%", scrub: true } },
+        );
       });
 
       gsap.utils.toArray<HTMLElement>("[data-parallax]").forEach((el) => {

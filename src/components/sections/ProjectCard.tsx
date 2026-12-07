@@ -11,6 +11,9 @@ export function ProjectCard({ project, large, light, reveal = true }: { project:
       <Tilt className="rounded-3xl">
       <div className={clsx("relative overflow-hidden rounded-3xl", large ? "aspect-[16/10]" : "aspect-[4/3]")}>
         <ProjectCover project={project} className="absolute inset-0 transition-transform duration-[1.2s] ease-out-expo group-hover:scale-[1.04]" />
+      </div>
+      {/* Overlay layers sit outside the clipped cover so they can float above it in 3D while the card tilts. */}
+      <div className="pointer-events-none absolute inset-0 transition-transform duration-500 ease-out-expo [transform:translateZ(0px)] group-hover:[transform:translateZ(46px)]">
         <div className="absolute left-5 top-5 flex flex-wrap gap-2">
           {project.services.slice(0, 2).map((s) => (
             <span key={s} className="glass rounded-full px-3 py-1 text-[11px] text-white/85">{s}</span>

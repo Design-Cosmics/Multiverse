@@ -2,14 +2,15 @@ import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 import { site } from "@/lib/site";
-import logoWhite from "../../../public/brand/logo-white.png";
 import logoDark from "../../../public/brand/logo-dark.png";
+import { AnimatedWordmark } from "./AnimatedWordmark";
 
 /** The Multiverse Digital wordmark. Use `tone="dark"` on light backgrounds. */
 export function Wordmark({ className, tone = "light", priority }: { className?: string; tone?: "light" | "dark"; priority?: boolean }) {
+  if (tone === "light") return <AnimatedWordmark className={className} priority={priority} />;
   return (
     <Image
-      src={tone === "light" ? logoWhite : logoDark}
+      src={logoDark}
       alt={site.name}
       priority={priority}
       sizes="(min-width: 640px) 360px, 200px"
@@ -32,7 +33,7 @@ export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
 export function Logo() {
   return (
     <Link href="/" className="group flex items-center" aria-label={`${site.name} home`}>
-      <Wordmark priority className="h-8 transition-opacity duration-300 group-hover:opacity-80 sm:h-9" />
+      <Wordmark priority className="h-10 transition-opacity duration-300 group-hover:opacity-80 sm:h-11" />
     </Link>
   );
 }
