@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
-import { ContactShadows, Environment, Float, Lightformer, MeshTransmissionMaterial, PerformanceMonitor } from "@react-three/drei";
+import { ContactShadows, Environment, Float, Lightformer, MeshTransmissionMaterial, PerformanceMonitor, Preload } from "@react-three/drei";
 import { Bloom, DepthOfField, EffectComposer, Noise, Vignette } from "@react-three/postprocessing";
 import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
@@ -31,8 +31,8 @@ function GlassCore({ quality, energy }: { quality: Quality; energy: React.RefObj
         <icosahedronGeometry args={[1.25, 0]} />
         {quality === "high" ? (
           <MeshTransmissionMaterial
-            samples={6}
-            resolution={512}
+            samples={3}
+            resolution={256}
             thickness={1.1}
             roughness={0.04}
             chromaticAberration={0.08}
@@ -235,7 +235,7 @@ function Scene({ quality, scroll, degraded }: { quality: Quality; scroll: React.
         <Lightformer form="ring" intensity={2.4} color="#d4202e" position={[0, -4, 3]} scale={3} />
       </Environment>
 
-      <ParticleField count={high ? 1800 : 600} radius={wide ? 9 : 6} mouse={mouse} scroll={scroll} />
+      <ParticleField count={high ? 1200 : 500} radius={wide ? 9 : 6} mouse={mouse} scroll={scroll} />
 
       <group scale={scale}>
         <Rig scroll={scroll} shift={shift}>
@@ -251,13 +251,13 @@ function Scene({ quality, scroll, degraded }: { quality: Quality; scroll: React.
           <HoloPanel tex={dash} position={[-3.0, -0.2, 0.6]} rotation={[0, 0.55, 0]} scroll={scroll} dir={-1} />
           <HoloPanel tex={analytics} position={[2.9, 0.8, -0.4]} rotation={[0, -0.55, 0]} scroll={scroll} dir={1} />
           <Projector />
-          <ContactShadows position={[0, -2.1, 0]} opacity={0.75} scale={10} blur={2.6} far={4.5} resolution={high ? 512 : 256} color="#000000" frames={high ? Infinity : 60} />
+          <ContactShadows position={[0, -2.1, 0]} opacity={0.75} scale={10} blur={2.6} far={4.5} resolution={256} color="#000000" frames={1} />
         </Rig>
       </group>
 
       <EffectComposer multisampling={0} enableNormalPass={false}>
         <Bloom intensity={0.7} luminanceThreshold={0.35} luminanceSmoothing={0.25} mipmapBlur radius={0.75} />
-        {high ? <DepthOfField focusDistance={0.2} focalLength={0.15} bokehScale={2.5} /> : <></>}
+        {high ? <DepthOfField focusDistance={0.2} focalLength={0.15} bokehScale={1.5} /> : <></>}
         {high ? <Noise opacity={0.025} /> : <></>}
         <Vignette eskil={false} offset={0.22} darkness={0.75} />
       </EffectComposer>
@@ -265,14 +265,33 @@ function Scene({ quality, scroll, degraded }: { quality: Quality; scroll: React.
   );
 }
 
-export default function HeroScene({ quality, scroll, visible, eventSource }: {
+/** Calls onReady once a few frames have rendered, i.e. shaders are compiled and the first-frame jank is over. */
+function ReadySignal({ onReady }: { onReady?: () => void }) {
+  const frames = useRef(0);
+  useFrame(() => {
+    frames.current += 1;
+    if (frames.current === 6) onReady?.();
+  });
+  return null;
+}
+
+export default function HeroScene({ quality, scroll, visible, eventSource, onReady }: {
   quality: Quality;
   scroll: React.RefObject<number>;
   visible: boolean;
   eventSource?: React.RefObject<HTMLElement | null>;
+  onReady?: () => void;
 }) {
   const [degraded, setDegraded] = useState(false);
-  const [dpr, setDpr] = useState<number>(quality === "high" ? 1.6 : 1.2);
+  // Render at the screen's real pixel density (capped) so the scene is crisp on retina displays.
+  const [maxDpr] = useState(() =>
+    Math.min(typeof window === "undefined" ? 1 : window.devicePixelRatio || 1, quality === "high" ? 1.5 : 1.25),
+  );
+  const [dpr, setDpr] = useState<number>(maxDpr);
+  // The first seconds are always janky (shader compile, texture upload). Judging performance then
+  // would permanently drop the hero to low resolution, which reads as a blurry intro.
+  const [mountedAt] = useState(() => performance.now());
+  const warmingUp = () => performance.now() - mountedAt < 4000;
   return (
     <Canvas
       shadows
@@ -284,12 +303,24 @@ export default function HeroScene({ quality, scroll, visible, eventSource }: {
       eventPrefix={eventSource ? "client" : "offset"}
     >
       <PerformanceMonitor
+        flipflops={3}
+        onIncline={() => {
+          setDegraded(false);
+          setDpr(maxDpr);
+        }}
         onDecline={() => {
+          if (warmingUp()) return;
+          setDegraded(true);
+          setDpr(Math.max(1, maxDpr * 0.75));
+        }}
+        onFallback={() => {
           setDegraded(true);
           setDpr(1);
         }}
       >
         <Scene quality={quality} scroll={scroll} degraded={degraded} />
+        <Preload all />
+        <ReadySignal onReady={onReady} />
       </PerformanceMonitor>
     </Canvas>
   );

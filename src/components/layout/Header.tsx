@@ -58,7 +58,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
         <div className="mx-auto max-w-[1400px] px-3 pt-3 sm:px-6">
           <div
             className={clsx(
-              "flex h-16 items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:px-6",
+              "flex h-[72px] items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:h-20 sm:px-6",
               scrolled || mega ? "glass !bg-ink/80 backdrop-blur-xl backdrop-saturate-150 shadow-2xl shadow-black/40" : "border border-transparent",
             )}
           >
@@ -114,7 +114,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                className="glass mt-2 hidden overflow-hidden rounded-2xl bg-ink/85 shadow-2xl shadow-black/60 lg:block"
+                className="glass mt-2 hidden overflow-hidden rounded-2xl !bg-ink shadow-2xl shadow-black/60 lg:block"
               >
                 <div className="grid grid-cols-[280px_1fr_300px]">
                   <ul className="border-r border-white/10 p-3">

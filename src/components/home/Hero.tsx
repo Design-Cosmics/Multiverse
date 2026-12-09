@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import { gsap } from "gsap";
@@ -32,6 +32,24 @@ export function Hero() {
   const scroll = useRef(0);
   const quality = useQuality();
   const { mounted, visible } = useNearViewport(sectionRef, "0px");
+  // Start the 3D only after the headline intro has played (or the browser is idle), so compiling
+  // shaders never competes with the text animation. The canvas then fades in once it renders smoothly.
+  const [start, setStart] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let idle = 0;
+    const timer = window.setTimeout(() => {
+      if (typeof window.requestIdleCallback === "function") {
+        idle = window.requestIdleCallback(() => setStart(true), { timeout: 600 });
+      } else {
+        setStart(true);
+      }
+    }, 900);
+    return () => {
+      window.clearTimeout(timer);
+      if (idle && typeof window.cancelIdleCallback === "function") window.cancelIdleCallback(idle);
+    };
+  }, []);
 
   // Scroll progress through the hero drives the camera dolly and the scene transform.
   useEffect(() => {
@@ -55,8 +73,10 @@ export function Hero() {
       <div className="absolute inset-0 -z-10 opacity-40 lg:opacity-100">
         {quality === "off" ? (
           <StaticVisual />
-        ) : mounted ? (
-          <HeroScene quality={quality} scroll={scroll} visible={visible} eventSource={sectionRef} />
+        ) : mounted && start ? (
+          <div className={`h-full w-full transition-opacity duration-[1400ms] ease-out ${ready ? "opacity-100" : "opacity-0"}`}>
+            <HeroScene quality={quality} scroll={scroll} visible={visible} eventSource={sectionRef} onReady={() => setReady(true)} />
+          </div>
         ) : null}
       </div>
       <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-ink to-transparent" />
@@ -67,13 +87,13 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.2 }}
-          className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-white/60"
+          className="flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em] text-white/65 sm:text-sm"
         >
-          <span className="h-1.5 w-1.5 animate-pulse-red rounded-full bg-red" />
+          <span className="h-2 w-2 animate-pulse-red rounded-full bg-red" />
           Technology &amp; digital solutions partner
         </motion.p>
 
-        <h1 className="display mt-6 max-w-[14ch] text-[clamp(3rem,8.2vw,8.5rem)]">
+        <h1 className="display mt-6 max-w-[16ch] text-[clamp(2.4rem,6vw,6.25rem)]">
           {[
             <>We engineer</>,
             <>the systems your</>,

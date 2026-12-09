@@ -11,7 +11,7 @@ import { ProjectCard } from "@/components/sections/ProjectCard";
 import { CTASection } from "@/components/sections/CTASection";
 import { Marquee } from "@/components/sections/Marquee";
 import { Button, Container, Eyebrow } from "@/components/ui/primitives";
-import { categories, categoryCode } from "@/lib/services";
+import { allServices, categories, categoryCode, serviceHref } from "@/lib/services";
 import { projectHref, projects, testimonials } from "@/lib/work";
 import { WorkShowcase } from "@/components/home/WorkShowcase";
 import { reasons, techGroups } from "@/lib/process";
@@ -32,9 +32,13 @@ export default function HomePage() {
     <>
       <Hero />
 
-      {/* Clients / capability ticker */}
+      {/* Services ticker */}
       <section className="border-y border-white/10 bg-ink py-8">
-        <Marquee items={["Halden Logistics", "Lumio Pay", "Fernway Outdoor", "Verra Health", "Atlas Grid Energy", "Orbit Legal", "Kora Living", "Tidal Fitness", "Nordvik Dental"]} />
+        <Marquee
+          accent
+          duration={90}
+          items={allServices.map(({ category, service }) => ({ label: service.name, href: serviceHref(category.slug, service.slug) }))}
+        />
       </section>
 
       {/* Manifesto */}
