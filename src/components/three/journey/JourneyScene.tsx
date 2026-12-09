@@ -97,7 +97,7 @@ function Camera({ progress }: { progress: React.RefObject<number> }) {
   return null;
 }
 
-function Scene({ slugs, progress, quality }: { slugs: CategorySlug[]; progress: React.RefObject<number>; quality: Quality }) {
+function Scene({ slugs, progress, quality, hideModels }: { slugs: CategorySlug[]; progress: React.RefObject<number>; quality: Quality; hideModels: CategorySlug[] }) {
   const { viewport } = useThree();
   // Model sits on the right; the DOM copy is on the left.
   const x = viewport.aspect > 1.3 ? 2.1 : 0;
@@ -111,7 +111,8 @@ function Scene({ slugs, progress, quality }: { slugs: CategorySlug[]; progress: 
       <Tunnel length={length} count={quality === "high" ? 1600 : 700} />
       {slugs.map((slug, i) => (
         <group key={slug}>
-          <Station slug={slug} index={i} progress={progress} x={x} />
+          {/* Categories shown with live device mockups (DOM overlay) keep only their gate. */}
+          {hideModels.includes(slug) ? null : <Station slug={slug} index={i} progress={progress} x={x} />}
           <Gate z={-i * SPACING - 2.5} x={x * 0.6} />
         </group>
       ))}
@@ -124,8 +125,9 @@ function Scene({ slugs, progress, quality }: { slugs: CategorySlug[]; progress: 
 }
 
 /** `progress` runs from 0 (first category) to slugs.length - 1 (last). */
-export default function JourneyScene({ slugs, progress, quality, visible, eventSource }: {
+export default function JourneyScene({ slugs, progress, quality, visible, eventSource, hideModels = [] }: {
   slugs: CategorySlug[];
+  hideModels?: CategorySlug[];
   progress: React.RefObject<number>;
   quality: Quality;
   visible: boolean;
@@ -142,7 +144,7 @@ export default function JourneyScene({ slugs, progress, quality, visible, eventS
       eventPrefix="client"
     >
       <PerformanceMonitor onDecline={() => setDpr(1)}>
-        <Scene slugs={slugs} progress={progress} quality={quality} />
+        <Scene slugs={slugs} progress={progress} quality={quality} hideModels={hideModels} />
       </PerformanceMonitor>
     </Canvas>
   );

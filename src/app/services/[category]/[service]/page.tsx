@@ -17,6 +17,12 @@ import { projects, projectsForCategory } from "@/lib/work";
 import { site } from "@/lib/site";
 
 /** Every URL is prerendered at build time and fully param-driven, so each link prefetches its own static page. */
+/** Mobile service pages show the matching phones: iPhones for iOS, Android phones for Android. */
+const PLATFORM_BY_SERVICE: Record<string, "ios" | "android" | "both"> = {
+  "ios-app-development": "ios",
+  "android-app-development": "android",
+};
+
 export const instant = false;
 
 export function generateStaticParams() {
@@ -57,7 +63,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
           { label: s.name, href },
         ]}
         eyebrow={<Pill>{categoryCode(c.slug)}.{String(idx + 1).padStart(2, "0")} · {s.name}</Pill>}
-        visual={<ServiceVisual slug={c.slug} className="h-full w-full" />}
+        visual={<ServiceVisual slug={c.slug} platform={PLATFORM_BY_SERVICE[s.slug]} className="h-full w-full" />}
         lines={s.headline.split(" ").reduce<string[]>((lines, w) => {
           const last = lines[lines.length - 1];
           if (last && (last + " " + w).length <= 18) lines[lines.length - 1] = last + " " + w;

@@ -7,6 +7,8 @@ import { Header, type NavCategory } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollAnimations } from "@/components/motion/ScrollAnimations";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { SmsSignup } from "@/components/marketing/SmsSignup";
+import { LaunchOrb } from "@/components/marketing/LaunchOrb";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
@@ -46,6 +48,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <Footer />
         <ScrollAnimations />
+        <LaunchOrb />
+        <SmsSignup />
         <JsonLd
           data={{
             "@context": "https://schema.org",

@@ -12,6 +12,7 @@ import { Button, Container } from "@/components/ui/primitives";
 import { getLenis } from "@/components/motion/ScrollAnimations";
 import { useNearViewport, type Quality } from "@/components/three/core/quality";
 import type { ShowcaseCategory } from "./ServicesShowcase";
+import { CategoryDevices, hasDevices } from "./CategoryDevices";
 
 const JourneyScene = dynamic(() => import("@/components/three/journey/JourneyScene"), { ssr: false });
 
@@ -78,12 +79,37 @@ export function ServicesJourney({ categories, quality }: { categories: ShowcaseC
       <div ref={stage} className="sticky top-0 h-screen overflow-hidden">
         <div className="absolute inset-0">
           {mounted ? (
-            <JourneyScene slugs={categories.map((x) => x.slug)} progress={progress} quality={quality} visible={visible} eventSource={stage} />
+            <JourneyScene
+              slugs={categories.map((x) => x.slug)}
+              hideModels={categories.map((x) => x.slug).filter(hasDevices)}
+              progress={progress}
+              quality={quality}
+              visible={visible}
+              eventSource={stage}
+            />
           ) : null}
         </div>
         <div className="pointer-events-none absolute inset-y-0 left-0 w-[55%] bg-gradient-to-r from-ink via-ink/70 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-ink to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink to-transparent" />
+
+        {/* Live device mockups for app/web/AI/marketing categories, framed by the station's gate */}
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-[56%]">
+          <AnimatePresence mode="wait">
+            {hasDevices(c.slug) && (
+              <motion.div
+                key={c.slug}
+                className="absolute inset-0 py-[12vh] pl-6 pr-[230px]"
+                initial={{ opacity: 0, scale: 0.85, y: 40 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 1.08, y: -30 }}
+                transition={{ duration: 0.7, ease }}
+              >
+                <CategoryDevices slug={c.slug} playing={visible} className="h-full w-full" />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
 
         <Container className="pointer-events-none relative flex h-full items-center">
           <div className="max-w-xl">

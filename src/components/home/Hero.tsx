@@ -87,17 +87,42 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.2 }}
-          className="flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em] text-white/65 sm:text-sm"
+          className="flex items-start gap-3 font-mono text-[13px] uppercase leading-relaxed tracking-[0.2em] text-white/65 sm:text-sm"
         >
-          <span className="h-2 w-2 animate-pulse-red rounded-full bg-red" />
+          <span className="mt-[0.5em] h-2 w-2 shrink-0 animate-pulse-red rounded-full bg-red" />
           Technology &amp; digital solutions partner
         </motion.p>
 
         <h1 className="display mt-6 max-w-[16ch] text-[clamp(2.4rem,6vw,6.25rem)]">
           {[
-            <>We engineer</>,
-            <>the systems your</>,
-            <><span className="serif-accent text-red">growth</span> runs on.</>,
+            <span key="a" className="text-chrome">We engineer</span>,
+            <span key="b" className="text-chrome" style={{ animationDelay: "0.25s" }}>the systems your</span>,
+            <>
+              <span className="relative inline-block">
+                <span className="serif-accent text-ember">growth</span>
+                {/* hand-drawn swoosh that draws in after the intro */}
+                <svg aria-hidden viewBox="0 0 300 24" preserveAspectRatio="none" className="pointer-events-none absolute -bottom-[0.06em] left-0 h-[0.2em] w-[96%] overflow-visible">
+                  <motion.path
+                    d="M4 16 C 70 6, 150 4, 296 10"
+                    fill="none"
+                    stroke="url(#hero-swoosh)"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 1.1, ease, delay: 1.4 }}
+                  />
+                  <defs>
+                    <linearGradient id="hero-swoosh" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0%" stopColor="#ff5a66" stopOpacity="0.2" />
+                      <stop offset="45%" stopColor="#e8303d" />
+                      <stop offset="100%" stopColor="#ff8a92" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </span>{" "}
+              <span className="text-chrome" style={{ animationDelay: "0.5s" }}>runs on.</span>
+            </>,
           ].map((line, i) => (
             <span key={i} className="split-line">
               <motion.span

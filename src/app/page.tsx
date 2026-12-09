@@ -16,6 +16,7 @@ import { projectHref, projects, testimonials } from "@/lib/work";
 import { WorkShowcase } from "@/components/home/WorkShowcase";
 import { reasons, techGroups } from "@/lib/process";
 import { Tilt } from "@/components/motion/Tilt";
+import { PackagesSection } from "@/components/pricing/PackagesSection";
 
 export default function HomePage() {
   const showcase: ShowcaseCategory[] = categories.map((c) => ({
@@ -193,6 +194,9 @@ export default function HomePage() {
           </div>
         </Container>
       </section>
+
+      {/* Packages / pricing */}
+      <PackagesSection />
 
       {/* Testimonials — wine section */}
       <section className="relative bg-wine py-28 sm:py-40">

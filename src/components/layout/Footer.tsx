@@ -131,7 +131,11 @@ export function Footer() {
 
       <div className="border-t border-white/10">
         <Container className="flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row">
-          <p>© {site.copyrightYear} {site.legalName}. All rights reserved.</p>
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+            <span>© {site.copyrightYear} {site.legalName}. All rights reserved.</span>
+            <Link href="/privacy" className="hover:text-white">Privacy</Link>
+            <Link href="/terms" className="hover:text-white">Terms</Link>
+          </p>
           <p className="hidden font-mono uppercase tracking-[0.18em] md:block">Designed &amp; engineered in-house</p>
           <BackToTop />
         </Container>

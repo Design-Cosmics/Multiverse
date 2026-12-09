@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight, Menu, Plus, X } from "lucide-react";
 import clsx from "clsx";
 import { Logo } from "./Logo";
+import { RollText } from "@/components/ui/RollText";
+import { NavPreview } from "./NavPreview";
 import { mainNav } from "@/lib/site";
 
 export type NavCategory = {
@@ -23,8 +25,12 @@ export function Header({ categories }: { categories: NavCategory[] }) {
   const [scrolled, setScrolled] = useState(false);
   const [mega, setMega] = useState(false);
   const [mobile, setMobile] = useState(false);
+  /** Nav item under the pointer; a highlight glides between items. */
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [preview, setPreview] = useState({ x: 0, dir: 1 });
+  const navRef = useRef<HTMLElement>(null);
   const [active, setActive] = useState(categories[0]?.slug);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -58,43 +64,98 @@ export function Header({ categories }: { categories: NavCategory[] }) {
         <div className="mx-auto max-w-[1400px] px-3 pt-3 sm:px-6">
           <div
             className={clsx(
-              "flex h-[72px] items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:h-20 sm:px-6",
+              "relative flex h-[72px] items-center justify-between rounded-2xl px-4 transition-all duration-500 sm:h-20 sm:px-6",
               scrolled || mega ? "glass !bg-ink/80 backdrop-blur-xl backdrop-saturate-150 shadow-2xl shadow-black/40" : "border border-transparent",
             )}
           >
+            {/* reading progress */}
+            <span aria-hidden className={clsx("pointer-events-none absolute inset-x-5 bottom-0 h-px overflow-hidden transition-opacity duration-500", scrolled ? "opacity-100" : "opacity-0")}>
+              <motion.span style={{ scaleX: scrollYProgress }} className="block h-full origin-left bg-gradient-to-r from-red-deep via-red to-[#ff7a45] shadow-[0_0_10px_rgba(232,48,61,0.9)]" />
+            </span>
             <Logo />
-            <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+            <nav
+              ref={navRef}
+              aria-label="Main"
+              onMouseLeave={() => setHovered(null)}
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+                e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+              }}
+              className="group/nav relative hidden items-center gap-0.5 rounded-full border border-white/[0.09] bg-white/[0.035] p-1 shadow-[inset_0_1px_0_rgba(255,255,255,0.07),0_10px_30px_-12px_rgba(0,0,0,0.7)] backdrop-blur-md lg:flex"
+            >
+              {/* soft red light that follows the cursor inside the capsule */}
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-500 group-hover/nav:opacity-100 [background:radial-gradient(110px_circle_at_var(--mx,50%)_var(--my,50%),rgba(232,48,61,0.28),transparent_70%)]"
+              />
               {mainNav.map((item) => {
                 const isActive = pathname === item.href || pathname.startsWith(item.href + "/");
                 const isServices = item.href === "/services";
+                const isHovered = hovered === item.href;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
-                    onMouseEnter={() => setMega(isServices)}
-                    onFocus={() => setMega(isServices)}
+                    onMouseEnter={(e) => {
+                      const el = e.currentTarget;
+                      const x = el.offsetLeft + el.offsetWidth / 2;
+                      setPreview((p) => ({ x, dir: x >= p.x ? 1 : -1 }));
+                      setMega(isServices);
+                      setHovered(item.href);
+                    }}
+                    onFocus={() => {
+                      setMega(isServices);
+                      setHovered(item.href);
+                    }}
                     aria-expanded={isServices ? mega : undefined}
+                    aria-current={isActive ? "page" : undefined}
                     className={clsx(
-                      "relative rounded-full px-4 py-2 text-sm transition-colors",
-                      isActive ? "text-white" : "text-white/60 hover:text-white",
+                      "group relative isolate flex items-center whitespace-nowrap rounded-full px-2.5 py-2 text-[14px] font-medium tracking-[-0.01em] transition-colors duration-300 xl:px-4 xl:text-[15px]",
+                      isActive || isHovered ? "text-white" : "text-white/75",
                     )}
                   >
-                    {isActive && (
-                      <motion.span layoutId="nav-pill" className="absolute inset-0 -z-10 rounded-full bg-white/[0.07]" />
+                    {/* glides to whichever item is hovered */}
+                    {isHovered && !isActive && (
+                      <motion.span
+                        layoutId="nav-hover"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-white/[0.08] ring-1 ring-white/10"
+                      />
                     )}
-                    {item.label}
-                    {isServices && <Plus className={clsx("ml-1 inline h-3 w-3 transition-transform", mega && "rotate-45")} />}
+                    {/* current page: red glass pill with a glowing dot */}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute inset-0 -z-10 rounded-full bg-gradient-to-b from-red/45 to-red-deep/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_6px_20px_-6px_rgba(212,32,46,0.8)] ring-1 ring-red/50"
+                      />
+                    )}
+                    <RollText text={item.label} stagger={14} />
+                    {isServices && <Plus className={clsx("ml-1 inline h-3.5 w-3.5 transition-transform duration-300", mega && "rotate-45")} />}
+                    {isActive && (
+                      <span className="absolute -bottom-[5px] left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-red shadow-[0_0_8px_2px_rgba(232,48,61,0.9)]" />
+                    )}
                   </Link>
                 );
               })}
+              <NavPreview href={mega ? null : hovered} x={preview.x} dir={preview.dir} />
             </nav>
             <div className="flex items-center gap-2">
               <Link
                 href="/contact"
-                className="hidden items-center gap-2 btn-3d rounded-full px-5 py-2.5 text-sm font-medium text-white sm:inline-flex"
+                className="cta-ring group inline-flex transition-transform duration-300 hover:scale-[1.04]"
               >
-                <span className="h-1.5 w-1.5 animate-pulse-red rounded-full bg-white" />
-                Start a project
+                <span className="cta-glow inline-flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-4 pr-1.5 text-[13px] font-semibold sm:gap-2.5 sm:pl-5 sm:text-sm">
+                  {/* full label where there is room; "Start" on small phones and on the crowded 1024–1279px range */}
+                  <RollText text="Start a project" className="hidden min-[400px]:inline-flex lg:hidden xl:inline-flex" />
+                  <RollText text="Start" className="min-[400px]:hidden lg:inline-flex xl:hidden" />
+                  <span className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-white text-red shadow-[0_2px_8px_rgba(0,0,0,0.3)] sm:h-9 sm:w-9">
+                    {/* arrow flies out top-right, a new one flies in from bottom-left */}
+                    <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-5 group-hover:-translate-y-5" strokeWidth={2.5} />
+                    <ArrowUpRight className="absolute h-4 w-4 -translate-x-5 translate-y-5 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:translate-y-0" strokeWidth={2.5} />
+                  </span>
+                </span>
               </Link>
               <button
                 type="button"
@@ -256,7 +317,7 @@ function MobileNav({ categories }: { categories: NavCategory[] }) {
           </motion.li>
         ))}
       </ul>
-      <Link href="/contact" className="mt-8 flex items-center justify-center gap-2 btn-3d rounded-full py-4 font-medium">
+      <Link href="/contact" className="cta-glow mt-8 flex items-center justify-center gap-2 rounded-full py-4 font-semibold">
         Start a project <ArrowUpRight className="h-4 w-4" />
       </Link>
     </nav>

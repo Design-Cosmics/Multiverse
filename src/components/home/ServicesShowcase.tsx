@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import { ArrowUpRight, Plus } from "lucide-react";
 import clsx from "clsx";
 import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import type { CategorySlug } from "@/lib/services/types";
+import { CategoryDevices, hasDevices } from "./CategoryDevices";
 
 export type ShowcaseCategory = {
   slug: CategorySlug;
@@ -34,7 +35,7 @@ export function ServicesShowcase({ categories }: { categories: ShowcaseCategory[
                 onMouseEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
                 onClick={() => setActive(i)}
-                className="group relative flex w-full items-center gap-5 py-5 text-left sm:py-6"
+                className="group relative flex w-full items-center gap-5 py-5 pl-4 text-left sm:py-6"
               >
                 <span className={clsx("shrink-0 whitespace-nowrap font-mono text-xs transition-colors", on ? "text-red" : "text-white/30")}>{c.code}</span>
                 <span
@@ -86,11 +87,25 @@ export function ServicesShowcase({ categories }: { categories: ShowcaseCategory[
   );
 }
 
+/** Live device mockups for categories that have them; only animates while on screen. */
+function PanelDevices({ slug, compact }: { slug: CategorySlug; compact?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { margin: "100px 0px" });
+  const reduced = useReducedMotion();
+  if (!hasDevices(slug) || reduced) return null;
+  return (
+    <div ref={ref} className={clsx("-mx-2", compact ? "mb-5 h-[260px] min-[420px]:h-[300px] sm:h-[380px]" : "mb-8 h-[340px]")}>
+      <CategoryDevices slug={slug} playing={inView} className="h-full w-full" />
+    </div>
+  );
+}
+
 function Panel({ cat, compact }: { cat: ShowcaseCategory; compact?: boolean }) {
   return (
     <div className={clsx("relative overflow-hidden rounded-3xl border border-white/10 bg-ink-2", compact ? "mb-6 p-5" : "p-8 xl:p-10")}>
       <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-red/20 blur-3xl" />
       <div className="relative">
+        <PanelDevices slug={cat.slug} compact={compact} />
         {!compact && (
           <div className="flex items-start justify-between">
             <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-red to-red-deep shadow-[0_20px_60px_-15px_rgba(212,32,46,0.8)]">

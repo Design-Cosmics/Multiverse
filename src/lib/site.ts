@@ -12,6 +12,18 @@ export const site = {
   phone: "+1 (555) 010-2040",
   copyrightYear: 2026,
   address: "Remote-first · Studios in London, Dubai & Karachi",
+  /** SMS signup popup. Set enabled: false to switch it off. */
+  smsOffer: {
+    enabled: true,
+    eyebrow: "SMS updates",
+    title: "Sign up today!",
+    highlight: "to get 40% discount",
+    body: "Stay updated with exclusive offers, important updates, and more.",
+    /** Show after this long on the site, or once the visitor is halfway down a page. */
+    delayMs: 15000,
+    /** Days to wait before showing it again after it is closed. */
+    snoozeDays: 7,
+  },
   social: [
     { label: "LinkedIn", href: "https://www.linkedin.com" },
     { label: "Dribbble", href: "https://dribbble.com" },
@@ -23,7 +35,9 @@ export const site = {
 export const mainNav = [
   { label: "Services", href: "/services" },
   { label: "Work", href: "/work" },
+  { label: "Reels", href: "/reels" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Process", href: "/process" },
+  { label: "Pricing", href: "/pricing" },
   { label: "About", href: "/about" },
 ] as const;

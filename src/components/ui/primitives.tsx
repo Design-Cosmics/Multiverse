@@ -12,12 +12,12 @@ export function Eyebrow({ children, index, className, light }: { children: React
     <p
       data-reveal="fade"
       className={clsx(
-        "flex items-center gap-3 font-mono text-[13px] uppercase tracking-[0.2em] sm:text-sm",
+        "flex items-start gap-3 font-mono text-[13px] uppercase leading-relaxed tracking-[0.2em] sm:text-sm",
         light ? "text-black/60" : "text-white/65",
         className,
       )}
     >
-      <span className="inline-block h-2 w-2 rounded-full bg-red" />
+      <span className="mt-[0.5em] inline-block h-2 w-2 shrink-0 rounded-full bg-red" />
       {index && <span className="text-red">{index}</span>}
       {children}
     </p>

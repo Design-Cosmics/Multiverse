@@ -12,6 +12,8 @@ import { CategoryIcon } from "@/components/ui/CategoryIcon";
 import { categories, categoryCode, getCategory } from "@/lib/services";
 import { projectsForCategory } from "@/lib/work";
 import { Tilt } from "@/components/motion/Tilt";
+import { DeviceShowcase } from "@/components/home/DeviceShowcase";
+import { hasDevices } from "@/lib/devices";
 
 /** Every URL is prerendered at build time and fully param-driven, so each link prefetches its own static page. */
 export const instant = false;
@@ -48,6 +50,8 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
         visual={<ServiceVisual slug={c.slug} className="h-full w-full" />}
         intro={<><span className="block text-2xl font-medium text-white">{c.tagline}.</span><span className="mt-4 block">{c.description}</span></>}
       />
+
+      {hasDevices(c.slug) && <DeviceShowcase slug={c.slug} />}
 
       <section className="bg-ink pb-28">
         <Container>

@@ -14,12 +14,14 @@ const steps = ["What you need", "Project details", "About you"] as const;
 export function BriefForm({ groups }: { groups: Group[] }) {
   const params = useSearchParams();
   const pre = params.get("service");
+  // Coming from a pricing card: note the chosen package in the brief.
+  const pkg = params.get("package");
   const [step, setStep] = useState(0);
   const [dir, setDir] = useState(1);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [b, setB] = useState<Brief>({
-    services: pre ? [pre] : [], budget: "", timeline: "", details: "", name: "", email: "", company: "", phone: "", website: "",
+    services: pre ? [pre] : [], budget: "", timeline: "", details: pkg ? `I'm interested in the ${pkg} package. ` : "", name: "", email: "", company: "", phone: "", website: "",
   });
   const set = <K extends keyof Brief>(k: K, v: Brief[K]) => setB((x) => ({ ...x, [k]: v }));
   const toggle = (s: string) => set("services", b.services.includes(s) ? b.services.filter((x) => x !== s) : [...b.services, s]);
