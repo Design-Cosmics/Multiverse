@@ -31,16 +31,16 @@ export default function CaseStudiesPage() {
               </div>
               <div className="flex flex-col justify-between gap-10 p-8 sm:p-12">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">{p.client} · {p.industry} · {p.caseStudy.duration}</p>
-                  <h2 className="mt-4 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{p.title}</h2>
-                  <p className="mt-4 text-white/55">{p.summary}</p>
+                  <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">{p.client} · {p.industry} · {p.caseStudy.duration}</p>
+                  <h2 className="mt-4 text-h3 font-semibold tracking-[-0.035em]">{p.title}</h2>
+                  <p className="mt-4 text-white/70">{p.summary}</p>
                 </div>
                 <div>
                   <dl className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
                     {p.caseStudy.results.map((r) => (
                       <div key={r.label}>
                         <dd className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{r.value}</dd>
-                        <dt className="mt-1 text-xs text-white/45">{r.label}</dt>
+                        <dt className="mt-1 text-xs text-white/60">{r.label}</dt>
                       </div>
                     ))}
                   </dl>

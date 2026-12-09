@@ -83,7 +83,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
             <div key={st.label} className="bg-ink-2 p-7" data-reveal="up">
               <dt className="sr-only">{st.label}</dt>
               <dd className="text-5xl font-semibold tracking-[-0.05em] text-white"><Counter value={st.value} /></dd>
-              <dd className="mt-2 text-sm text-white/50">{st.label}</dd>
+              <dd className="mt-2 text-sm text-white/65">{st.label}</dd>
             </div>
           ))}
         </dl>
@@ -97,8 +97,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
             {s.problems.map((p, i) => (
               <div key={p.title} data-reveal="up" className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
                 <p className="font-mono text-xs text-red">P.{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight">{p.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/60">{p.body}</p>
+                <h3 className="mt-6 text-h4 font-semibold tracking-tight">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-white/75">{p.body}</p>
               </div>
             ))}
           </div>
@@ -110,7 +110,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
         <Container className="grid gap-16 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <SectionHeading index="02" eyebrow="Our solutions" lines={["What we", <><span className="serif-accent text-red">deliver</span></>]} />
-            <p className="mt-8 max-w-md text-lg text-white/60" data-reveal="up">A focused set of capabilities, delivered by specialists who have shipped them many times before.</p>
+            <p className="mt-8 max-w-md text-lg text-white/75" data-reveal="up">A focused set of capabilities, delivered by specialists who have shipped them many times before.</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2">
             {s.capabilities.map((cap) => (
@@ -131,8 +131,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
             {s.features.map((f, i) => (
               <div key={f.title} data-reveal="fade" className="group bg-ink p-8 transition-colors duration-500 hover:bg-ink-2 sm:p-12">
                 <span className="text-6xl font-semibold tracking-[-0.06em] text-white/10 transition-colors duration-500 group-hover:text-red">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight">{f.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/55">{f.body}</p>
+                <h3 className="mt-6 text-h4 font-semibold tracking-tight">{f.title}</h3>
+                <p className="mt-3 leading-relaxed text-white/70">{f.body}</p>
               </div>
             ))}
           </div>
@@ -151,8 +151,8 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div className={i % 2 ? "sm:col-start-2 sm:pl-12" : "sm:pr-12 sm:text-right"}>
-                  <h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3>
-                  <p className="mt-2 leading-relaxed text-white/55">{p.body}</p>
+                  <h3 className="text-h4 font-semibold tracking-tight">{p.title}</h3>
+                  <p className="mt-2 leading-relaxed text-white/70">{p.body}</p>
                 </div>
               </li>
             ))}
@@ -163,7 +163,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
       {/* Technologies */}
       <section className="bg-ink py-20">
         <Container className="mb-8">
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50"><span className="text-red">05</span> · Technologies</p>
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-white/65"><span className="text-red">05</span> · Technologies</p>
         </Container>
         <Marquee items={s.tech} />
       </section>
@@ -183,7 +183,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
         <Container className="grid gap-14 lg:grid-cols-[1fr_1.6fr]">
           <div>
             <SectionHeading index="07" eyebrow="FAQs" lines={["Questions,", <><span className="serif-accent text-red">answered</span></>]} />
-            <p className="mt-6 text-white/55" data-reveal="up">Something else on your mind? <Link href="/contact" className="text-red underline underline-offset-4">Ask us directly.</Link></p>
+            <p className="mt-6 text-white/70" data-reveal="up">Something else on your mind? <Link href="/contact" className="text-red underline underline-offset-4">Ask us directly.</Link></p>
           </div>
           <FAQ items={s.faqs} />
         </Container>
@@ -192,13 +192,13 @@ export default async function ServicePage({ params }: PageProps<"/services/[cate
       {/* Sibling services */}
       <section className="bg-ink pt-24">
         <Container>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/50">More in {c.name}</p>
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-white/65">More in {c.name}</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {siblings.map((x) => (
               <li key={x.slug}>
                 <Link href={`/services/${c.slug}/${x.slug}`} className="group flex items-center justify-between rounded-2xl border border-white/10 p-5 transition hover:border-red/50">
                   <span className="font-medium">{x.name}</span>
-                  <ArrowUpRight className="h-4 w-4 text-white/40 transition group-hover:rotate-45 group-hover:text-red" />
+                  <ArrowUpRight className="h-4 w-4 text-white/55 transition group-hover:rotate-45 group-hover:text-red" />
                 </Link>
               </li>
             ))}

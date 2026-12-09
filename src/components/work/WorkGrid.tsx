@@ -21,7 +21,7 @@ export function WorkGrid({ filters, items }: { filters: Filter[]; items: { slug:
             aria-pressed={active === f.slug}
             className={clsx(
               "relative isolate rounded-full border px-4 py-2 text-sm transition-colors",
-              active === f.slug ? "border-transparent text-white" : "border-white/10 text-white/55 hover:text-white",
+              active === f.slug ? "border-transparent text-white" : "border-white/10 text-white/70 hover:text-white",
             )}
           >
             {active === f.slug && <motion.span layoutId="work-filter" className="absolute inset-0 -z-10 btn-3d rounded-full" />}
@@ -38,7 +38,7 @@ export function WorkGrid({ filters, items }: { filters: Filter[]; items: { slug:
           ))}
         </AnimatePresence>
       </motion.div>
-      {visible.length === 0 && <p className="text-white/50">No projects in this discipline yet — but we&apos;d love yours to be the first.</p>}
+      {visible.length === 0 && <p className="text-white/65">No projects in this discipline yet — but we&apos;d love yours to be the first.</p>}
     </>
   );
 }

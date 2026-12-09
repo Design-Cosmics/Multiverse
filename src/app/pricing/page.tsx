@@ -55,8 +55,8 @@ export default function PricingPage() {
                 <PackageIcon icon={p.icon} className="hidden shrink-0 sm:block" />
                 <div>
                   <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-red-soft">0{gi + 1} · from {p.from} {currency}</p>
-                  <h2 className="mt-2 text-[clamp(2rem,4vw,3.25rem)] font-semibold tracking-[-0.035em]">{p.name}</h2>
-                  <p className="mt-2 max-w-xl text-white/60">{p.summary}</p>
+                  <h2 className="mt-2 text-h2 font-semibold tracking-[-0.035em]">{p.name}</h2>
+                  <p className="mt-2 max-w-xl text-white/75">{p.summary}</p>
                 </div>
               </div>
             </div>
@@ -75,8 +75,8 @@ export default function PricingPage() {
           <div className="grid gap-10 rounded-[28px] border border-white/10 bg-white/[0.02] p-8 sm:p-12 lg:grid-cols-[1fr_1.4fr] lg:items-center" data-reveal="up">
             <div>
               <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-red-soft">Also available</p>
-              <h2 className="mt-3 text-3xl font-semibold tracking-tight">Need something else?</h2>
-              <p className="mt-3 text-white/60">
+              <h2 className="mt-3 text-h4 font-semibold tracking-tight">Need something else?</h2>
+              <p className="mt-3 text-white/75">
                 Combine packages, or ask for a quote on AI, SaaS and custom software. <Link href="/services" className="text-red-soft hover:text-white">See all services</Link>.
               </p>
             </div>
@@ -89,9 +89,9 @@ export default function PricingPage() {
                   >
                     <span>
                       <span className="block font-medium">{a.label}</span>
-                      <span className="text-sm text-white/50">from {a.from} {currency}</span>
+                      <span className="text-sm text-white/65">from {a.from} {currency}</span>
                     </span>
-                    <ArrowUpRight className="h-4 w-4 text-white/40 transition-all group-hover:rotate-45 group-hover:text-red" />
+                    <ArrowUpRight className="h-4 w-4 text-white/55 transition-all group-hover:rotate-45 group-hover:text-red" />
                   </Link>
                 </li>
               ))}
@@ -117,15 +117,15 @@ function TierCard({ tier: t, group, service }: { tier: Tier; group: string; serv
       )}
     >
       {t.popular && (
-        <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-red px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+        <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-red px-3 py-1 text-[12px] font-semibold uppercase tracking-wider text-white">
           <Sparkles className="h-3 w-3" /> Most popular
         </span>
       )}
       <h3 className="text-lg font-semibold">{t.name}</h3>
-      <p className="mt-1 text-sm text-white/50">{t.blurb}</p>
+      <p className="mt-1 text-sm text-white/65">{t.blurb}</p>
       <p className="mt-6 flex items-baseline gap-2">
         <span className={clsx("text-[2.75rem] font-semibold leading-none tracking-tight", t.popular && "text-gradient-red")}>{t.price}</span>
-        <span className="text-sm text-white/45">{currency}</span>
+        <span className="text-sm text-white/60">{currency}</span>
       </p>
       <ul className="mt-7 space-y-3 border-t border-white/10 pt-6">
         {t.features.map((f) => (

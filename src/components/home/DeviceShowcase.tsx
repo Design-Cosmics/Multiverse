@@ -7,7 +7,7 @@ import clsx from "clsx";
 import type { CategorySlug } from "@/lib/services/types";
 import { Container, Eyebrow } from "@/components/ui/primitives";
 import { SplitHeading } from "@/components/ui/SplitHeading";
-import { CATEGORY_DEVICES, CategoryDevices } from "./CategoryDevices";
+import { CATEGORY_DEVICES, CategoryDevices, rotateMs } from "./CategoryDevices";
 import type { PlatformMode } from "./PhoneShowcase";
 
 const PLATFORMS: { id: PlatformMode; label: string }[] = [
@@ -29,6 +29,15 @@ const DEMOS: Partial<Record<CategorySlug, { heading: [string, string]; intro: st
       { title: "Social & content apps", body: "Short-form video, reels and stories, with the creator tools to match.", points: ["Vertical video and captions", "Likes, comments and sharing", "Creator analytics"] },
     ],
   },
+  "saas-products": {
+    heading: ["Products people", "pay for."],
+    intro: "Live previews of the SaaS platforms we design, build and run: dashboards, billing and APIs, shipped with the engineering behind them.",
+    demos: [
+      { title: "Analytics & dashboards", body: "Real-time metrics your customers check every morning: MRR, active users, churn, all live.", points: ["Live KPIs and charts", "Customer and usage insights", "CI/CD with every push"] },
+      { title: "Billing & subscriptions", body: "Plans, invoices and payments wired to Stripe, with upgrades, trials and dunning handled.", points: ["Stripe subscriptions", "Automatic invoicing", "Webhooks that never miss"] },
+      { title: "APIs & platforms", body: "Fast, documented APIs with keys, rate limits and monitoring, ready for partners to build on.", points: ["REST & webhooks", "p95 under 50ms", "99.99% uptime"] },
+    ],
+  },
   "website-development": {
     heading: ["Websites that", "work for you."],
     intro: "Live previews of business sites, online stores and web apps we build. Pick one to see it in motion, on desktop and mobile.",
@@ -40,7 +49,6 @@ const DEMOS: Partial<Record<CategorySlug, { heading: [string, string]; intro: st
   },
 };
 
-const STEP_MS = 11000;
 
 /** Large tabbed device demo for the mobile and web category pages. */
 export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
@@ -51,15 +59,17 @@ export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
   const reduced = useReducedMotion();
   const [active, setActive] = useState(0);
   const [platform, setPlatform] = useState<PlatformMode>("both");
+  // Someone is using the interactive demo: hold on this one until they stop.
+  const [held, setHeld] = useState(false);
   const phones = CATEGORY_DEVICES[slug]?.kind === "phones";
   const playing = inView && !reduced;
 
   // Auto-advance while on screen; picking a tab restarts the timer.
   useEffect(() => {
-    if (!playing || count < 2) return;
-    const id = window.setTimeout(() => setActive((a) => (a + 1) % count), STEP_MS);
+    if (!playing || held || count < 2) return;
+    const id = window.setTimeout(() => setActive((a) => (a + 1) % count), rotateMs(slug));
     return () => window.clearTimeout(id);
-  }, [playing, active, count]);
+  }, [playing, held, active, count, slug]);
 
   if (!copy || !count) return null;
 
@@ -69,8 +79,8 @@ export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
       <Container className="relative">
         <div className="max-w-3xl">
           <Eyebrow>See it in action</Eyebrow>
-          <SplitHeading lines={[copy.heading[0], <span key="a" className="serif-accent text-red">{copy.heading[1]}</span>]} className="mt-6 text-[clamp(2.2rem,5vw,4.25rem)]" />
-          <p data-reveal="up" className="mt-5 max-w-xl text-lg text-white/60">{copy.intro}</p>
+          <SplitHeading lines={[copy.heading[0], <span key="a" className="serif-accent text-red">{copy.heading[1]}</span>]} className="mt-6 text-h2" />
+          <p data-reveal="up" className="mt-5 max-w-xl text-lg text-white/75">{copy.intro}</p>
         </div>
 
         <div ref={ref} className="mt-14 grid items-center gap-8 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-12">
@@ -91,7 +101,7 @@ export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
                 >
                   <span className="flex items-center gap-3">
                     <span className={clsx("font-mono text-xs", on ? "text-red" : "text-white/35")}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={clsx("text-lg font-semibold tracking-tight", on ? "text-white" : "text-white/70")}>{d.title}</span>
+                    <span className={clsx("text-lg font-semibold tracking-tight", on ? "text-white" : "text-white/80")}>{d.title}</span>
                   </span>
                   <motion.div
                     initial={false}
@@ -99,7 +109,7 @@ export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
                     transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="mt-3 text-[15px] leading-relaxed text-white/60">{d.body}</p>
+                    <p className="mt-3 text-[15px] leading-relaxed text-white/75">{d.body}</p>
                     <ul className="mt-3 space-y-1.5">
                       {d.points.map((p) => (
                         <li key={p} className="flex gap-2 text-sm text-white/75">
@@ -109,13 +119,13 @@ export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
                     </ul>
                   </motion.div>
                   {/* progress until the next demo */}
-                  {on && playing && (
+                  {on && playing && !held && (
                     <motion.span
-                      key={`p-${active}`}
+                      key={`p-${active}-${held}`}
                       className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-red to-[#ff7a45]"
                       initial={{ scaleX: 0 }}
                       animate={{ scaleX: 1 }}
-                      transition={{ duration: STEP_MS / 1000, ease: "linear" }}
+                      transition={{ duration: rotateMs(slug) / 1000, ease: "linear" }}
                     />
                   )}
                 </button>
@@ -135,7 +145,7 @@ export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
                       role="radio"
                       aria-checked={on}
                       onClick={() => setPlatform(p.id)}
-                      className={clsx("relative isolate whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors", on ? "text-white" : "text-white/55 hover:text-white")}
+                      className={clsx("relative isolate whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-colors", on ? "text-white" : "text-white/70 hover:text-white")}
                     >
                       {on && <motion.span layoutId={`platform-${slug}`} className="btn-3d absolute inset-0 -z-10 rounded-full" />}
                       {p.label}
@@ -145,7 +155,7 @@ export function DeviceShowcase({ slug }: { slug: CategorySlug }) {
               </div>
             )}
             <div className="h-[320px] min-[420px]:h-[380px] sm:h-[480px] lg:h-[600px]">
-              <CategoryDevices slug={slug} playing={playing} active={active} platform={platform} labels={phones} className="h-full w-full" maxScale={1.1} />
+              <CategoryDevices slug={slug} playing={playing} active={active} platform={platform} labels={phones} onHold={setHeld} className="h-full w-full" maxScale={1.1} />
             </div>
           </div>
         </div>

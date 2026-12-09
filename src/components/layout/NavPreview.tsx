@@ -88,13 +88,13 @@ export function NavPreview({ href, x, dir }: { href: string | null; x: number; d
                   <span className="cta-glow grid h-10 w-10 place-items-center rounded-xl">
                     <p.icon className="h-[18px] w-[18px]" />
                   </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-red-soft">{p.meta}</span>
+                  <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[12px] uppercase tracking-[0.12em] text-red-soft">{p.meta}</span>
                 </div>
                 <p className="mt-4 text-lg font-semibold tracking-tight">{p.title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-white/60">{p.text}</p>
+                <p className="mt-1 text-sm leading-relaxed text-white/75">{p.text}</p>
                 <ul className="mt-4 flex flex-wrap gap-1.5">
                   {p.tags.map((t) => (
-                    <li key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-white/65">{t}</li>
+                    <li key={t} className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[12px] text-white/80">{t}</li>
                   ))}
                 </ul>
                 <p className="mt-4 flex items-center gap-1.5 text-sm font-medium text-red-soft">

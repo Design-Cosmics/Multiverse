@@ -40,13 +40,13 @@ export function ServicesShowcase({ categories }: { categories: ShowcaseCategory[
                 <span className={clsx("shrink-0 whitespace-nowrap font-mono text-xs transition-colors", on ? "text-red" : "text-white/30")}>{c.code}</span>
                 <span
                   className={clsx(
-                    "text-[clamp(1.5rem,3.2vw,2.75rem)] font-semibold tracking-[-0.04em] transition-all duration-500",
-                    on ? "translate-x-2 text-white" : "text-white/35 group-hover:text-white/70",
+                    "text-h3 font-semibold tracking-[-0.04em] transition-all duration-500",
+                    on ? "translate-x-2 text-white" : "text-white/35 group-hover:text-white/80",
                   )}
                 >
                   {c.name}
                 </span>
-                <Plus className={clsx("ml-auto h-5 w-5 transition-all duration-500 lg:hidden", on ? "rotate-45 text-red" : "text-white/40")} />
+                <Plus className={clsx("ml-auto h-5 w-5 transition-all duration-500 lg:hidden", on ? "rotate-45 text-red" : "text-white/55")} />
                 <ArrowUpRight className={clsx("ml-auto hidden h-6 w-6 transition-all duration-500 lg:block", on ? "text-red opacity-100" : "opacity-0")} />
                 {on && <motion.span layoutId="svc-bar" className="absolute -left-px bottom-0 top-0 w-[2px] bg-red" />}
               </button>
@@ -111,11 +111,11 @@ function Panel({ cat, compact }: { cat: ShowcaseCategory; compact?: boolean }) {
             <div className="grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-red to-red-deep shadow-[0_20px_60px_-15px_rgba(212,32,46,0.8)]">
               <CategoryIcon slug={cat.slug} className="h-7 w-7" strokeWidth={1.6} />
             </div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">{cat.services.length} services</span>
+            <span className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">{cat.services.length} services</span>
           </div>
         )}
         {!compact && <p className="mt-8 text-2xl font-semibold tracking-tight">{cat.tagline}</p>}
-        <p className={clsx("text-white/60", compact ? "text-sm" : "mt-3")}>{cat.description}</p>
+        <p className={clsx("text-white/75", compact ? "text-sm" : "mt-3")}>{cat.description}</p>
         <ul className={clsx("grid gap-2", compact ? "mt-4" : "mt-8")}>
           {cat.services.map((s, i) => (
             <motion.li key={s.slug} initial={{ opacity: 0, x: 16 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.08 + i * 0.05 }}>
@@ -125,9 +125,9 @@ function Panel({ cat, compact }: { cat: ShowcaseCategory; compact?: boolean }) {
               >
                 <span>
                   <span className="block font-medium">{s.name}</span>
-                  {!compact && <span className="mt-0.5 block text-sm text-white/45">{s.short}</span>}
+                  {!compact && <span className="mt-0.5 block text-sm text-white/60">{s.short}</span>}
                 </span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/40 transition-all group-hover:rotate-45 group-hover:text-red" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-white/55 transition-all group-hover:rotate-45 group-hover:text-red" />
               </Link>
             </motion.li>
           ))}

@@ -356,3 +356,20 @@ body { font-family: var(--font-sans); }
 @media (prefers-reduced-motion: reduce) {
   .cta-ring { animation: none; }
 }
+
+/* ── Heading scale: use these instead of one-off sizes so every page matches. ── */
+@utility text-h1 {
+  font-size: clamp(2.4rem, 5vw, 4.75rem); /* page titles */
+}
+@utility text-h2 {
+  font-size: clamp(2rem, 4vw, 3.75rem); /* section titles */
+}
+@utility text-statement {
+  font-size: clamp(1.5rem, 3vw, 2.75rem); /* large quotes and manifesto lines */
+}
+@utility text-h3 {
+  font-size: clamp(1.625rem, 2.4vw, 2.25rem); /* large card / list titles */
+}
+@utility text-h4 {
+  font-size: 1.5rem; /* small card titles */
+}

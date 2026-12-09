@@ -69,8 +69,8 @@ function DeviceShowcase({ projects, quality }: { projects: ShowcaseProject[]; qu
               >
                 <span className={clsx("font-mono text-xs transition-colors", i === index ? "text-red" : "text-white/35")}>{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1">
-                  <span className={clsx("block text-xl font-semibold tracking-tight transition-colors", i === index ? "text-white" : "text-white/45 group-hover:text-white/80")}>{x.client}</span>
-                  <span className="block text-sm text-white/40">{x.industry}</span>
+                  <span className={clsx("block text-xl font-semibold tracking-tight transition-colors", i === index ? "text-white" : "text-white/60 group-hover:text-white/80")}>{x.client}</span>
+                  <span className="block text-sm text-white/55">{x.industry}</span>
                 </span>
                 <span className={clsx("h-px bg-red transition-all duration-700", i === index ? "w-12" : "w-0")} />
               </button>
@@ -90,7 +90,7 @@ function DeviceShowcase({ projects, quality }: { projects: ShowcaseProject[]; qu
             <div className="mt-6 flex items-center gap-6">
               <div className="glass glass-anim rounded-2xl px-4 py-3">
                 <p className="text-2xl font-semibold tracking-tight">{p.metric.value}</p>
-                <p className="text-xs text-white/55">{p.metric.label}</p>
+                <p className="text-xs text-white/70">{p.metric.label}</p>
               </div>
               <Link href={p.href} className="group inline-flex items-center gap-2 text-sm font-medium text-red hover:text-white">
                 Read the case study <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -102,7 +102,7 @@ function DeviceShowcase({ projects, quality }: { projects: ShowcaseProject[]; qu
       <div className="relative -mr-12 h-[600px]">
         <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(142,15,26,0.28),transparent_62%)]" />
         {mounted ? <DeviceScene projects={projects} index={index} quality={quality} visible={visible} /> : null}
-        <p className="pointer-events-none absolute bottom-4 right-14 font-mono text-[11px] uppercase tracking-[0.2em] text-white/35">Drag to rotate</p>
+        <p className="pointer-events-none absolute bottom-4 right-14 font-mono text-[12px] uppercase tracking-[0.2em] text-white/35">Drag to rotate</p>
       </div>
     </div>
   );

@@ -62,8 +62,8 @@ export function BriefForm({ groups }: { groups: Group[] }) {
     return (
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="rounded-3xl border border-white/10 bg-ink-2/70 p-10 text-center backdrop-blur-xl sm:p-16">
         <span className="mx-auto grid h-16 w-16 place-items-center btn-3d rounded-full"><Check className="h-7 w-7" /></span>
-        <h2 className="mt-8 text-4xl font-semibold tracking-[-0.04em]">Brief received.</h2>
-        <p className="mx-auto mt-3 max-w-md text-white/60">Thanks, {b.name.split(" ")[0]}. A senior lead will review your project and reply to {b.email} within one business day.</p>
+        <h2 className="mt-8 text-h3 font-semibold tracking-[-0.035em]">Brief received.</h2>
+        <p className="mx-auto mt-3 max-w-md text-white/75">Thanks, {b.name.split(" ")[0]}. A senior lead will review your project and reply to {b.email} within one business day.</p>
       </motion.div>
     );
   }
@@ -80,7 +80,7 @@ export function BriefForm({ groups }: { groups: Group[] }) {
             <div className="h-1 overflow-hidden rounded-full bg-white/10">
               <motion.div className="h-full bg-red" initial={false} animate={{ width: i <= step ? "100%" : "0%" }} transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }} />
             </div>
-            <p className={clsx("mt-3 font-mono text-[10px] uppercase tracking-[0.18em] sm:text-[11px]", i <= step ? "text-white" : "text-white/35")}>
+            <p className={clsx("mt-3 font-mono text-[11px] uppercase tracking-[0.18em] sm:text-[12px]", i <= step ? "text-white" : "text-white/35")}>
               {String(i + 1).padStart(2, "0")} · {s}
             </p>
           </li>
@@ -102,11 +102,11 @@ export function BriefForm({ groups }: { groups: Group[] }) {
             {step === 0 && (
               <fieldset>
                 <legend className="text-2xl font-semibold tracking-tight">Which services are you interested in?</legend>
-                <p className="mt-1 text-sm text-white/50">Select all that apply.</p>
+                <p className="mt-1 text-sm text-white/65">Select all that apply.</p>
                 <div className="mt-6 space-y-5">
                   {groups.map((g) => (
                     <div key={g.name}>
-                      <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">{g.name}</p>
+                      <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">{g.name}</p>
                       <div className="flex flex-wrap gap-2">
                         {g.services.map((s) => {
                           const on = b.services.includes(s);
@@ -116,7 +116,7 @@ export function BriefForm({ groups }: { groups: Group[] }) {
                               key={s}
                               onClick={() => toggle(s)}
                               aria-pressed={on}
-                              className={clsx("flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition", on ? "btn-3d text-white" : "border-white/10 text-white/65 hover:border-white/30 hover:text-white")}
+                              className={clsx("flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-sm transition", on ? "btn-3d text-white" : "border-white/10 text-white/80 hover:border-white/30 hover:text-white")}
                             >
                               {on && <Check className="h-3.5 w-3.5" />}
                               {s}
@@ -137,7 +137,7 @@ export function BriefForm({ groups }: { groups: Group[] }) {
                   <legend className="text-2xl font-semibold tracking-tight">Estimated budget</legend>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {budgets.map((x) => (
-                      <button type="button" key={x} onClick={() => set("budget", x)} aria-pressed={b.budget === x} className={clsx("rounded-full border px-4 py-2 text-sm transition", b.budget === x ? "btn-3d" : "border-white/10 text-white/65 hover:text-white")}>{x}</button>
+                      <button type="button" key={x} onClick={() => set("budget", x)} aria-pressed={b.budget === x} className={clsx("rounded-full border px-4 py-2 text-sm transition", b.budget === x ? "btn-3d" : "border-white/10 text-white/80 hover:text-white")}>{x}</button>
                     ))}
                   </div>
                 </fieldset>
@@ -145,7 +145,7 @@ export function BriefForm({ groups }: { groups: Group[] }) {
                   <legend className="text-2xl font-semibold tracking-tight">Timeline</legend>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {timelines.map((x) => (
-                      <button type="button" key={x} onClick={() => set("timeline", x)} aria-pressed={b.timeline === x} className={clsx("rounded-full border px-4 py-2 text-sm transition", b.timeline === x ? "btn-3d" : "border-white/10 text-white/65 hover:text-white")}>{x}</button>
+                      <button type="button" key={x} onClick={() => set("timeline", x)} aria-pressed={b.timeline === x} className={clsx("rounded-full border px-4 py-2 text-sm transition", b.timeline === x ? "btn-3d" : "border-white/10 text-white/80 hover:text-white")}>{x}</button>
                     ))}
                   </div>
                 </fieldset>
@@ -174,8 +174,8 @@ export function BriefForm({ groups }: { groups: Group[] }) {
                     </div>
                   ))}
                 </div>
-                <div className="mt-8 rounded-2xl border border-white/10 p-5 text-sm text-white/60">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/40">Your brief</p>
+                <div className="mt-8 rounded-2xl border border-white/10 p-5 text-sm text-white/75">
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-white/55">Your brief</p>
                   <p className="mt-2">{b.services.join(", ") || "—"}</p>
                   <p className="mt-1">{[b.budget, b.timeline].filter(Boolean).join(" · ") || "Budget & timeline open"}</p>
                 </div>
@@ -187,7 +187,7 @@ export function BriefForm({ groups }: { groups: Group[] }) {
       </div>
 
       <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">
-        <button type="button" onClick={() => go(-1)} disabled={step === 0} className="flex items-center gap-2 text-sm text-white/60 transition hover:text-white disabled:invisible">
+        <button type="button" onClick={() => go(-1)} disabled={step === 0} className="flex items-center gap-2 text-sm text-white/75 transition hover:text-white disabled:invisible">
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
         <button type="submit" disabled={status === "sending"} className="flex items-center gap-2 btn-3d rounded-full px-7 py-3.5 text-sm font-medium disabled:opacity-60">

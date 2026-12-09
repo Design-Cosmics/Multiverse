@@ -88,13 +88,13 @@ export function LaunchOrb() {
             className="mb-4 w-[min(360px,calc(100vw-2rem))] origin-bottom-right overflow-hidden rounded-[26px] border border-white/10 bg-[#120809]/95 p-5 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.9),0_0_0_1px_rgba(212,32,46,0.15)] backdrop-blur-xl sm:p-6"
           >
             <span className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-red/25 blur-3xl" />
-            <p className="relative flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-red-soft">
+            <p className="relative flex items-center gap-2 font-mono text-[12px] uppercase tracking-[0.2em] text-red-soft">
               <span className="h-1.5 w-1.5 animate-pulse-red rounded-full bg-red" /> Accepting new projects
             </p>
-            <h2 className="relative mt-3 text-2xl font-semibold leading-tight tracking-tight">
+            <h2 className="relative mt-3 text-h4 font-semibold leading-tight tracking-tight">
               What are you <span className="serif-accent text-ember">building?</span>
             </h2>
-            <p className="relative mt-1.5 text-sm text-white/55">Pick one. A senior lead replies within one business day.</p>
+            <p className="relative mt-1.5 text-sm text-white/70">Pick one. A senior lead replies within one business day.</p>
 
             <ul className="relative mt-5 grid grid-cols-2 gap-2">
               {OPTIONS.map((o, i) => (
@@ -120,8 +120,8 @@ export function LaunchOrb() {
             <Link href="/contact" className="cta-glow group relative mt-4 flex items-center justify-center gap-2 rounded-full py-3 text-sm font-semibold">
               Something else? Tell us <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
-            <p className="relative mt-3 text-center text-xs text-white/40">
-              or email <a href={`mailto:${site.email}`} className="text-white/70 hover:text-white">{site.email}</a>
+            <p className="relative mt-3 text-center text-xs text-white/55">
+              or email <a href={`mailto:${site.email}`} className="text-white/80 hover:text-white">{site.email}</a>
             </p>
           </motion.div>
         )}

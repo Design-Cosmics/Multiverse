@@ -13,7 +13,7 @@ export function Eyebrow({ children, index, className, light }: { children: React
       data-reveal="fade"
       className={clsx(
         "flex items-start gap-3 font-mono text-[13px] uppercase leading-relaxed tracking-[0.2em] sm:text-sm",
-        light ? "text-black/60" : "text-white/65",
+        light ? "text-black/60" : "text-white/80",
         className,
       )}
     >
@@ -63,8 +63,8 @@ export function Pill({ children, className, light }: { children: ReactNode; clas
   return (
     <span
       className={clsx(
-        "inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-wider",
-        light ? "border-black/10 text-black/60" : "border-white/10 text-white/60",
+        "inline-flex items-center rounded-full border px-3 py-1 font-mono text-[12px] uppercase tracking-wider",
+        light ? "border-black/10 text-black/60" : "border-white/10 text-white/75",
         className,
       )}
     >

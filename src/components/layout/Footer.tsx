@@ -22,8 +22,8 @@ const socialIcons: Record<string, React.ReactNode> = {
 
 function FooterLink({ href, children, code }: { href: string; children: React.ReactNode; code?: string }) {
   return (
-    <Link href={href} className="group inline-flex items-center gap-2 py-1 text-white/65 transition-colors hover:text-white">
-      {code && <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-white/30 transition-colors group-hover:text-red">{code}</span>}
+    <Link href={href} className="group inline-flex items-center gap-2 py-1 text-white/80 transition-colors hover:text-white">
+      {code && <span className="shrink-0 whitespace-nowrap font-mono text-[11px] text-white/30 transition-colors group-hover:text-red">{code}</span>}
       <span className="relative">
         {children}
         <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-red transition-transform duration-500 ease-out-expo group-hover:scale-x-100" />
@@ -45,14 +45,14 @@ export function Footer() {
         {/* Contact band */}
         <div className="grid gap-12 border-b border-white/10 pb-16 lg:grid-cols-[1.25fr_1fr] lg:items-end lg:gap-20">
           <div>
-            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/75">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-red" />
               </span>
               Taking on new projects
             </p>
-            <h2 className="display mt-7 text-[clamp(2.6rem,6vw,5.5rem)]">
+            <h2 className="display mt-7 text-h2">
               Let&apos;s build what&apos;s <span className="serif-accent text-red">next.</span>
             </h2>
             <a
@@ -70,7 +70,7 @@ export function Footer() {
             </a>
           </div>
           <div>
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Our studios · local time</p>
+            <p className="mb-4 font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">Our studios · local time</p>
             <StudioClocks studios={studios} />
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <Button href="/contact">Start a project</Button>
@@ -85,7 +85,7 @@ export function Footer() {
         <div className="grid gap-12 py-16 lg:grid-cols-[1.25fr_2fr] lg:gap-20">
           <div>
             <Wordmark className="h-12 sm:h-14" />
-            <p className="mt-6 max-w-sm leading-relaxed text-white/55">{site.tagline}</p>
+            <p className="mt-6 max-w-sm leading-relaxed text-white/70">{site.tagline}</p>
             <p className="mt-3 text-sm text-white/35">{site.address}</p>
             <ul className="mt-8 flex gap-2.5" aria-label="Social">
               {site.social.map((s) => (
@@ -95,7 +95,7 @@ export function Footer() {
                     target="_blank"
                     rel="noreferrer"
                     aria-label={s.label}
-                    className="btn-glass grid h-11 w-11 place-items-center rounded-full border text-white/60 hover:-translate-y-1 hover:text-white hover:btn-3d"
+                    className="btn-glass grid h-11 w-11 place-items-center rounded-full border text-white/75 hover:-translate-y-1 hover:text-white hover:btn-3d"
                   >
                     <svg viewBox="0 0 24 24" className="h-[17px] w-[17px]" fill="currentColor" aria-hidden>
                       {socialIcons[s.label]}
@@ -107,7 +107,7 @@ export function Footer() {
           </div>
           <div className="grid gap-10 sm:grid-cols-3">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Company</p>
+              <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">Company</p>
               <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-1">
                 {mainNav.map((n) => (
                   <li key={n.href}><FooterLink href={n.href}>{n.label}</FooterLink></li>
@@ -116,7 +116,7 @@ export function Footer() {
               </ul>
             </div>
             <div className="sm:col-span-2">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Services</p>
+              <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">Services</p>
               <ul className="mt-5 grid gap-2 text-sm min-[420px]:grid-cols-2 sm:gap-x-6">
                 {categories.map((c) => (
                   <li key={c.slug}><FooterLink href={`/services/${c.slug}`} code={categoryCode(c.slug)}>{c.name}</FooterLink></li>
@@ -130,7 +130,7 @@ export function Footer() {
       <SpotlightWordmark text={site.shortName} />
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row">
+        <Container className="flex flex-col items-center justify-between gap-4 py-6 text-xs text-white/55 sm:flex-row">
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
             <span>© {site.copyrightYear} {site.legalName}. All rights reserved.</span>
             <Link href="/privacy" className="hover:text-white">Privacy</Link>

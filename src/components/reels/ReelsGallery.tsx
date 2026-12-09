@@ -43,12 +43,12 @@ function ReelCard({ reel, onOpen, index }: { reel: Reel; onOpen: () => void; ind
         </PhoneFrame>
       </button>
       <div className="mt-5 w-[240px]">
-        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em]">
+        <div className="flex items-center justify-between font-mono text-[12px] uppercase tracking-[0.16em]">
           <span className="text-red-soft">{reel.category}</span>
-          <span className="flex items-center gap-1.5 text-white/40"><Eye className="h-3.5 w-3.5" /> {reel.views}</span>
+          <span className="flex items-center gap-1.5 text-white/55"><Eye className="h-3.5 w-3.5" /> {reel.views}</span>
         </div>
         <h3 className="mt-2 text-lg font-semibold tracking-tight">{reel.title}</h3>
-        <p className="text-sm text-white/50">{reel.client}</p>
+        <p className="text-sm text-white/65">{reel.client}</p>
       </div>
     </motion.li>
   );
@@ -135,8 +135,8 @@ function Viewer({ list, index, setIndex }: { list: Reel[]; index: number; setInd
               {reel.category} · {String(index + 1).padStart(2, "0")}/{String(list.length).padStart(2, "0")}
             </p>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight">{reel.title}</h2>
-            <p className="mt-1 text-white/50">{reel.client}</p>
-            <p className="mt-4 hidden leading-relaxed text-white/65 sm:block">{reel.description}</p>
+            <p className="mt-1 text-white/65">{reel.client}</p>
+            <p className="mt-4 hidden leading-relaxed text-white/80 sm:block">{reel.description}</p>
             <div className="mt-6 flex justify-center gap-3 sm:hidden">
               <button type="button" onClick={() => step(-1)} aria-label="Previous reel" className="btn-glass grid h-12 w-12 place-items-center rounded-full border"><ChevronLeft className="h-5 w-5" /></button>
               <button type="button" onClick={() => step(1)} aria-label="Next reel" className="btn-glass grid h-12 w-12 place-items-center rounded-full border"><ChevronRight className="h-5 w-5" /></button>
@@ -174,11 +174,11 @@ export function ReelsGallery() {
               onClick={() => setFilter(c)}
               className={clsx(
                 "relative isolate shrink-0 rounded-full px-4 py-2.5 text-sm font-medium transition-colors sm:px-5",
-                active ? "text-white" : "text-white/55 hover:text-white",
+                active ? "text-white" : "text-white/70 hover:text-white",
               )}
             >
               {active && <motion.span layoutId="reel-filter" className="btn-3d absolute inset-0 -z-10 rounded-full" />}
-              {c} <span className={clsx("ml-1 text-xs", active ? "text-white/70" : "text-white/30")}>{count}</span>
+              {c} <span className={clsx("ml-1 text-xs", active ? "text-white/80" : "text-white/30")}>{count}</span>
             </button>
           );
         })}

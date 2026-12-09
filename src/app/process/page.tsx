@@ -47,11 +47,11 @@ export default function ProcessPage() {
               <div key={s.code} data-reveal="up" className="grid gap-6 py-10 md:grid-cols-[120px_1fr_1.2fr]">
                 <p className="text-5xl font-semibold tracking-[-0.05em] text-red">{s.code}</p>
                 <div>
-                  <h3 className="text-3xl font-semibold tracking-tight">{s.title}</h3>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-white/45">{s.duration}</p>
+                  <h3 className="text-h4 font-semibold tracking-tight">{s.title}</h3>
+                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.18em] text-white/60">{s.duration}</p>
                 </div>
                 <div>
-                  <p className="leading-relaxed text-white/65">{s.body}</p>
+                  <p className="leading-relaxed text-white/80">{s.body}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">{s.outputs.map((o) => <li key={o} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm">{o}</li>)}</ul>
                 </div>
               </div>
@@ -67,9 +67,9 @@ export default function ProcessPage() {
             {models.map((m, i) => (
               <div key={m.name} data-reveal="up" className={`rounded-3xl border p-8 ${i === 1 ? "border-red bg-red/[0.06]" : "border-white/10 bg-ink-2"}`}>
                 {i === 1 && <span className="mb-6 inline-block btn-3d rounded-full px-3 py-1 text-xs">Most popular</span>}
-                <h3 className="text-2xl font-semibold tracking-tight">{m.name}</h3>
+                <h3 className="text-h4 font-semibold tracking-tight">{m.name}</h3>
                 <p className="mt-1 text-sm text-red-soft">{m.fit}</p>
-                <p className="mt-5 leading-relaxed text-white/60">{m.body}</p>
+                <p className="mt-5 leading-relaxed text-white/75">{m.body}</p>
               </div>
             ))}
           </div>

@@ -113,7 +113,7 @@ export function ServicesJourney({ categories, quality }: { categories: ShowcaseC
 
         <Container className="pointer-events-none relative flex h-full items-center">
           <div className="max-w-xl">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-white/45">
+            <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-white/60">
               <span className="text-red">{String(active + 1).padStart(2, "0")}</span> / {String(n).padStart(2, "0")} · Scroll to travel
             </p>
             <AnimatePresence mode="wait">
@@ -125,13 +125,13 @@ export function ServicesJourney({ categories, quality }: { categories: ShowcaseC
                 transition={{ duration: 0.6, ease }}
               >
                 <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-red-soft">{c.code}</p>
-                <h3 className="display mt-3 text-[clamp(2.6rem,5vw,5rem)]">{c.name}</h3>
+                <h3 className="display mt-3 text-h2">{c.name}</h3>
                 <p className="mt-5 text-xl font-medium text-white/85">{c.tagline}.</p>
-                <p className="mt-4 max-w-lg leading-relaxed text-white/55">{c.description}</p>
+                <p className="mt-4 max-w-lg leading-relaxed text-white/70">{c.description}</p>
                 <ul className="pointer-events-auto mt-8 grid grid-cols-2 gap-x-6 border-t border-white/10">
                   {c.services.slice(0, 4).map((s) => (
                     <li key={s.slug} className="border-b border-white/10">
-                      <Link href={`/services/${c.slug}/${s.slug}`} className="group flex items-center justify-between gap-3 py-3 text-sm text-white/70 transition-colors hover:text-white">
+                      <Link href={`/services/${c.slug}/${s.slug}`} className="group flex items-center justify-between gap-3 py-3 text-sm text-white/80 transition-colors hover:text-white">
                         {s.name}
                         <ArrowUpRight className="h-4 w-4 shrink-0 text-white/30 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-red" />
                       </Link>
@@ -156,7 +156,7 @@ export function ServicesJourney({ categories, quality }: { categories: ShowcaseC
               className="group flex items-center justify-end gap-3"
               aria-current={i === active ? "step" : undefined}
             >
-              <span className={clsx("font-mono text-[10px] uppercase tracking-[0.18em] transition-opacity", i === active ? "text-white opacity-100" : "text-white/50 opacity-0 group-hover:opacity-100")}>
+              <span className={clsx("font-mono text-[11px] uppercase tracking-[0.18em] transition-opacity", i === active ? "text-white opacity-100" : "text-white/65 opacity-0 group-hover:opacity-100")}>
                 {x.name}
               </span>
               <span className={clsx("block h-2 rounded-full transition-all duration-500", i === active ? "w-8 bg-red" : "w-2 bg-white/25 group-hover:bg-white/60")} />

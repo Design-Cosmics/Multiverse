@@ -62,13 +62,13 @@ export function ProcessScroller() {
               {s.code}
             </span>
             <div>
-              <p className="pc-anim font-mono text-[11px] uppercase tracking-[0.2em] text-red">Phase {s.code} · {s.duration}</p>
-              <h3 className="pc-anim mt-4 text-4xl font-semibold tracking-[-0.04em] lg:text-5xl">{s.title}</h3>
-              <p className="pc-anim mt-5 leading-relaxed text-white/60">{s.body}</p>
+              <p className="pc-anim font-mono text-[12px] uppercase tracking-[0.2em] text-red">Phase {s.code} · {s.duration}</p>
+              <h3 className="pc-anim mt-4 text-h3 font-semibold tracking-[-0.035em]">{s.title}</h3>
+              <p className="pc-anim mt-5 leading-relaxed text-white/75">{s.body}</p>
             </div>
             <ul className="mt-8 grid grid-cols-2 gap-2">
               {s.outputs.map((o) => (
-                <li key={o} className="pc-anim rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5 text-sm text-white/70">{o}</li>
+                <li key={o} className="pc-anim rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5 text-sm text-white/80">{o}</li>
               ))}
             </ul>
           </article>

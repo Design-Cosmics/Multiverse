@@ -17,9 +17,9 @@ export function PackagesSection() {
           <Eyebrow className="justify-center">Packages</Eyebrow>
           <SplitHeading
             lines={["Tailor-made packages for", <>design, web <span key="a" className="serif-accent text-red">and marketing.</span></>]}
-            className="mt-6 text-[clamp(2.2rem,5vw,4.5rem)]"
+            className="mt-6 text-h2"
           />
-          <p data-reveal="up" className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/60">
+          <p data-reveal="up" className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75">
             Fixed-price packages for websites, branding and marketing. AI agents, SaaS and custom software are scoped with you and quoted per project.
           </p>
         </div>
@@ -36,14 +36,14 @@ export function PackagesSection() {
                 <PackageIcon icon={p.icon} className="absolute -top-14 left-5" />
                 <h3 className="text-xl font-semibold tracking-tight">{p.name}</h3>
                 <p className="mt-3 flex items-baseline gap-2">
-                  <span className="text-sm text-white/50">from</span>
+                  <span className="text-sm text-white/65">from</span>
                   <span className="text-gradient-red text-[2.6rem] font-semibold leading-none tracking-tight">{p.from}</span>
-                  <span className="text-sm text-white/50">{currency}</span>
+                  <span className="text-sm text-white/65">{currency}</span>
                 </p>
-                <p className="mt-4 text-[15px] leading-relaxed text-white/60">{p.summary}</p>
+                <p className="mt-4 text-[15px] leading-relaxed text-white/75">{p.summary}</p>
 
                 <div className="mt-6 rounded-2xl border border-white/[0.07] bg-white/[0.03] p-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+                  <p className="font-mono text-[12px] uppercase tracking-[0.16em] text-white/60">
                     Starts with <span className="text-red-soft">{start.name}</span>
                   </p>
                   <ul className="mt-3 space-y-2.5">
@@ -72,7 +72,7 @@ export function PackagesSection() {
         </div>
 
         <div className="mt-20 text-center" data-reveal="up">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">Also available</p>
+          <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/60">Also available</p>
           <ul className="mt-5 flex flex-wrap justify-center gap-3">
             {alsoAvailable.map((a) => (
               <li key={a.label}>

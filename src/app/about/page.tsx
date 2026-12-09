@@ -52,7 +52,7 @@ export default function AboutPage() {
             {[["120+", "Specialists"], ["240+", "Products launched"], ["38", "Countries served"], ["97%", "Client retention"]].map(([v, l]) => (
               <div key={l} className="bg-ink-2 p-8" data-reveal="up">
                 <dd className="text-5xl font-semibold tracking-[-0.05em]"><Counter value={v} /></dd>
-                <dt className="mt-2 text-sm text-white/50">{l}</dt>
+                <dt className="mt-2 text-sm text-white/65">{l}</dt>
               </div>
             ))}
           </dl>
@@ -62,7 +62,7 @@ export default function AboutPage() {
       <section className="bg-ink py-24">
         <Container className="grid gap-14 lg:grid-cols-2">
           <SectionHeading index="01" eyebrow="Our mission" lines={["Make ambitious", <>technology <span className="serif-accent text-red">ordinary.</span></>]} />
-          <div className="space-y-6 text-lg leading-relaxed text-white/65" data-reveal="up">
+          <div className="space-y-6 text-lg leading-relaxed text-white/80" data-reveal="up">
             <p>AI, cloud platforms and global distribution used to be the preserve of the largest companies. Today a 20-person business can have all three — if it has the right partner.</p>
             <p>We exist to be that partner: senior enough to make the hard architectural calls, broad enough to carry an idea from brand to backend to market, and honest enough to say what not to build.</p>
           </div>
@@ -77,8 +77,8 @@ export default function AboutPage() {
               <div key={v.k} data-reveal="up" className="flex gap-6 rounded-3xl border border-white/10 bg-white/[0.03] p-8">
                 <span className="font-mono text-xs text-red">{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3 className="text-3xl font-semibold tracking-tight">{v.k}</h3>
-                  <p className="mt-3 leading-relaxed text-white/60">{v.v}</p>
+                  <h3 className="text-h4 font-semibold tracking-tight">{v.k}</h3>
+                  <p className="mt-3 leading-relaxed text-white/75">{v.v}</p>
                 </div>
               </div>
             ))}
@@ -94,7 +94,7 @@ export default function AboutPage() {
               <li key={y} data-reveal="left" className="relative py-6 pl-10">
                 <span className="absolute -left-[5px] top-9 h-2.5 w-2.5 rounded-full bg-red" />
                 <p className="text-4xl font-semibold tracking-[-0.05em]">{y}</p>
-                <p className="mt-2 max-w-xl text-white/60">{t}</p>
+                <p className="mt-2 max-w-xl text-white/75">{t}</p>
               </li>
             ))}
           </ol>
@@ -114,7 +114,7 @@ export default function AboutPage() {
                   </span>
                 </div>
                 <p className="mt-4 text-lg font-semibold">{l.name}</p>
-                <p className="text-sm text-white/50">{l.role} · {l.focus}</p>
+                <p className="text-sm text-white/65">{l.role} · {l.focus}</p>
               </div>
             ))}
           </div>
@@ -127,8 +127,8 @@ export default function AboutPage() {
           <div className="grid gap-5 md:grid-cols-3">
             {reasons.slice(0, 3).map((r) => (
               <div key={r.title} data-reveal="up" className="rounded-3xl border border-white/10 p-8">
-                <h3 className="text-2xl font-semibold tracking-tight">{r.title}</h3>
-                <p className="mt-3 text-white/55">{r.body}</p>
+                <h3 className="text-h4 font-semibold tracking-tight">{r.title}</h3>
+                <p className="mt-3 text-white/70">{r.body}</p>
               </div>
             ))}
           </div>

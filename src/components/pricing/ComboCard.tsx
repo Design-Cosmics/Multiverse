@@ -18,21 +18,21 @@ export function ComboCard({ detailed = false }: { detailed?: boolean }) {
       <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-red px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-red px-3 py-1 text-[12px] font-semibold uppercase tracking-wider text-white">
               <Sparkles className="h-3 w-3" /> Best value combo
             </span>
-            <span className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-medium uppercase tracking-wider text-white/70">{combo.saving}</span>
+            <span className="rounded-full border border-white/15 px-3 py-1 text-[12px] font-medium uppercase tracking-wider text-white/80">{combo.saving}</span>
           </div>
-          <h3 className="mt-6 text-[clamp(2rem,4vw,3.25rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+          <h3 className="mt-6 text-h2 font-semibold leading-[1.02] tracking-[-0.035em]">
             {combo.name}
             <span className="serif-accent text-ember mt-1 block text-[0.75em]">{combo.tagline}</span>
           </h3>
-          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/65">{combo.summary}</p>
+          <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-white/80">{combo.summary}</p>
 
           <p className="mt-7 flex items-baseline gap-2">
-            <span className="text-sm text-white/50">from</span>
+            <span className="text-sm text-white/65">from</span>
             <span className="text-gradient-red text-[3rem] font-semibold leading-none tracking-tight">{combo.from}</span>
-            <span className="text-sm text-white/50">{currency}</span>
+            <span className="text-sm text-white/65">{currency}</span>
           </p>
 
           <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
@@ -66,7 +66,7 @@ export function ComboCard({ detailed = false }: { detailed?: boolean }) {
                 <PackageIcon icon={pillarIcon[p.key]} className="h-[96px] w-[110px] shrink-0 scale-90" />
                 <div>
                   <p className="font-semibold">{p.label}</p>
-                  <p className="mt-1 text-[13px] leading-snug text-white/55">{p.note}</p>
+                  <p className="mt-1 text-[13px] leading-snug text-white/70">{p.note}</p>
                 </div>
               </div>
             </div>

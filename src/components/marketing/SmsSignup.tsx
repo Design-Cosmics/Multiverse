@@ -38,7 +38,7 @@ function snooze(days: number) {
 function Checkbox({ id, checked, onChange, error, children }: { id: string; checked: boolean; onChange: (v: boolean) => void; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="flex cursor-pointer gap-3 text-[14px] leading-relaxed text-white/65">
+      <label htmlFor={id} className="flex cursor-pointer gap-3 text-[14px] leading-relaxed text-white/80">
         <span className="relative mt-0.5 shrink-0">
           <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
           <span
@@ -216,7 +216,7 @@ export function SmsSignup() {
                     <Check className="h-8 w-8 text-white" strokeWidth={3} />
                   </motion.span>
                   <h2 id="sms-title" className="mt-6 text-3xl font-semibold tracking-tight">You&apos;re in!</h2>
-                  <p className="mx-auto mt-3 max-w-sm text-white/60">Thanks, {form.name.split(" ")[0]}. Watch your phone for your discount code and our next update.</p>
+                  <p className="mx-auto mt-3 max-w-sm text-white/75">Thanks, {form.name.split(" ")[0]}. Watch your phone for your discount code and our next update.</p>
                   <button type="button" onClick={close} className="btn-3d mt-8 inline-flex rounded-full px-7 py-3 font-medium text-white">
                     Back to the site
                   </button>
@@ -230,7 +230,7 @@ export function SmsSignup() {
                     {offer.title}
                     <span className="serif-accent text-ember mt-1 block text-[0.85em]">{offer.highlight}</span>
                   </h2>
-                  <p className="mt-4 text-white/60">{offer.body}</p>
+                  <p className="mt-4 text-white/75">{offer.body}</p>
 
                   <div className="mt-7 grid gap-5 sm:grid-cols-2">
                     <label className="block text-sm font-medium text-white/85">
@@ -245,7 +245,7 @@ export function SmsSignup() {
                       {errors.name && <span className="mt-1 block text-xs font-normal text-red-soft">{errors.name}</span>}
                     </label>
                     <label className="block text-sm font-medium text-white/85">
-                      Email <span className="font-normal text-white/40">(optional)</span>
+                      Email <span className="font-normal text-white/55">(optional)</span>
                       <input
                         type="email"
                         className={clsx(input, errors.email ? "border-red/70" : "border-white/12")}
@@ -309,7 +309,7 @@ export function SmsSignup() {
                     {status === "sending" ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
                     {status === "sending" ? "Signing you up…" : "Subscribe now"}
                   </button>
-                  <button type="button" onClick={close} className="mx-auto mt-4 block text-sm text-white/40 hover:text-white/70">
+                  <button type="button" onClick={close} className="mx-auto mt-4 block text-sm text-white/55 hover:text-white/80">
                     No thanks
                   </button>
                 </form>

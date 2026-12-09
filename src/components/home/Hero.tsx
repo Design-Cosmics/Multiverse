@@ -87,13 +87,13 @@ export function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease, delay: 0.2 }}
-          className="flex items-start gap-3 font-mono text-[13px] uppercase leading-relaxed tracking-[0.2em] text-white/65 sm:text-sm"
+          className="flex items-start gap-3 font-mono text-[13px] uppercase leading-relaxed tracking-[0.2em] text-white/80 sm:text-sm"
         >
           <span className="mt-[0.5em] h-2 w-2 shrink-0 animate-pulse-red rounded-full bg-red" />
           Technology &amp; digital solutions partner
         </motion.p>
 
-        <h1 className="display mt-6 max-w-[16ch] text-[clamp(2.4rem,6vw,6.25rem)]">
+        <h1 className="display mt-6 max-w-[16ch] text-h1">
           {[
             <span key="a" className="text-chrome">We engineer</span>,
             <span key="b" className="text-chrome" style={{ animationDelay: "0.25s" }}>the systems your</span>,
@@ -143,7 +143,7 @@ export function Hero() {
           transition={{ duration: 1, ease, delay: 0.85 }}
           className="pointer-events-auto mt-8 max-w-xl"
         >
-          <p className="text-lg leading-relaxed text-white/65 sm:text-xl">
+          <p className="text-lg leading-relaxed text-white/80 sm:text-xl">
             AI products, SaaS platforms, websites, mobile apps and the marketing that scales them — designed, built
             and grown by one senior team.
           </p>
@@ -159,7 +159,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6, duration: 1 }}
-          className="pointer-events-none absolute bottom-28 right-6 hidden text-right font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 lg:block xl:right-12"
+          className="pointer-events-none absolute bottom-28 right-6 hidden text-right font-mono text-[12px] uppercase tracking-[0.2em] text-white/55 lg:block xl:right-12"
         >
           Move to steer · Click the core
         </motion.p>
@@ -181,11 +181,11 @@ export function Hero() {
               <div key={l}>
                 <dt className="sr-only">{l}</dt>
                 <dd className="text-2xl font-semibold tracking-tight sm:text-3xl">{v}</dd>
-                <dd className="mt-1 text-xs text-white/45">{l}</dd>
+                <dd className="mt-1 text-xs text-white/60">{l}</dd>
               </div>
             ))}
           </dl>
-          <a href="#services" className="pointer-events-auto hidden items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 hover:text-white sm:flex">
+          <a href="#services" className="pointer-events-auto hidden items-center gap-3 font-mono text-[12px] uppercase tracking-[0.2em] text-white/65 hover:text-white sm:flex">
             Scroll to explore
             <span className="grid h-10 w-10 place-items-center rounded-full border border-white/15">
               <ArrowDown className="h-4 w-4 animate-bounce" />

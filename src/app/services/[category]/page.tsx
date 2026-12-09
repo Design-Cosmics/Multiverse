@@ -65,17 +65,17 @@ export default async function CategoryPage({ params }: PageProps<"/services/[cat
               >
                 <div className="absolute -bottom-24 -right-24 h-64 w-64 rounded-full bg-red/0 blur-3xl transition-colors duration-700 group-hover:bg-red/30" />
                 <div className="relative flex items-start justify-between">
-                  <span className="font-mono text-xs text-white/40">{categoryCode(c.slug)}.{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-mono text-xs text-white/55">{categoryCode(c.slug)}.{String(i + 1).padStart(2, "0")}</span>
                   <span className="grid h-12 w-12 place-items-center rounded-full border border-white/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-red group-hover:btn-3d">
                     <ArrowUpRight className="h-5 w-5" />
                   </span>
                 </div>
                 <div className="relative">
-                  <h2 className="text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{s.name}</h2>
-                  <p className="mt-3 max-w-md text-white/55">{s.short}</p>
+                  <h2 className="text-h3 font-semibold tracking-[-0.035em]">{s.name}</h2>
+                  <p className="mt-3 max-w-md text-white/70">{s.short}</p>
                   <ul className="mt-6 flex flex-wrap gap-2">
                     {s.capabilities.slice(0, 3).map((cap) => (
-                      <li key={cap} className="rounded-full bg-white/[0.05] px-3 py-1 text-xs text-white/60">{cap}</li>
+                      <li key={cap} className="rounded-full bg-white/[0.05] px-3 py-1 text-xs text-white/75">{cap}</li>
                     ))}
                   </ul>
                 </div>

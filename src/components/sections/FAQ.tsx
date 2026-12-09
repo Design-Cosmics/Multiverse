@@ -32,7 +32,7 @@ export function FAQ({ items, light }: { items: { q: string; a: string }[]; light
                   transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className={clsx("max-w-3xl pb-7 leading-relaxed", light ? "text-black/60" : "text-white/60")}>{f.a}</p>
+                  <p className={clsx("max-w-3xl pb-7 leading-relaxed", light ? "text-black/60" : "text-white/75")}>{f.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>

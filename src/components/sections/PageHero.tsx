@@ -21,7 +21,7 @@ export function PageHero({
       <div className="absolute -right-40 -top-40 -z-10 h-[40rem] w-[40rem] rounded-full bg-[radial-gradient(circle,rgba(142,15,26,0.32),transparent_65%)]" data-parallax="0.3" />
       <Container>
         <nav aria-label="Breadcrumb" data-reveal="fade">
-          <ol className="flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+          <ol className="flex flex-wrap items-center gap-2 font-mono text-[12px] uppercase tracking-[0.18em] text-white/55">
             {all.map((c, i) => (
               <li key={c.href} className="flex items-center gap-2">
                 {i > 0 && <span className="text-white/20">/</span>}
@@ -34,9 +34,9 @@ export function PageHero({
           <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div>
               {eyebrow && <div data-reveal="fade" className="mb-6">{eyebrow}</div>}
-              <SplitHeading as="h1" lines={lines} className="text-[clamp(2.6rem,5.6vw,5.75rem)]" />
+              <SplitHeading as="h1" lines={lines} className="text-h1" />
               {(intro || aside) && (
-                <div data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-white/60">
+                <div data-reveal="up" className="mt-8 max-w-xl text-lg leading-relaxed text-white/75">
                   {intro}
                   {aside}
                 </div>
@@ -48,10 +48,10 @@ export function PageHero({
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-end">
             <div>
               {eyebrow && <div data-reveal="fade" className="mb-6">{eyebrow}</div>}
-              <SplitHeading as="h1" lines={lines} className="text-[clamp(2.8rem,7vw,7rem)]" />
+              <SplitHeading as="h1" lines={lines} className="text-h1" />
             </div>
             {(intro || aside) && (
-              <div data-reveal="up" className="text-lg leading-relaxed text-white/60">
+              <div data-reveal="up" className="text-lg leading-relaxed text-white/75">
                 {intro}
                 {aside}
               </div>

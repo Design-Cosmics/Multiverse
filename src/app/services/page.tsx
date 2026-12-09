@@ -35,8 +35,8 @@ export default function ServicesPage() {
                     </span>
                     <span className="font-mono text-xs text-red">{categoryCode(c.slug)}</span>
                   </div>
-                  <h2 className="mt-8 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">{c.name}</h2>
-                  <p className="mt-3 text-lg text-white/50">{c.tagline}</p>
+                  <h2 className="mt-8 text-h3 font-semibold tracking-[-0.035em]">{c.name}</h2>
+                  <p className="mt-3 text-lg text-white/65">{c.tagline}</p>
                 </div>
                 <Link href={`/services/${c.slug}`} className="btn-glass inline-flex w-fit items-center gap-2 rounded-full border px-5 py-2.5 text-sm hover:btn-3d">
                   Explore {c.name} <ArrowUpRight className="h-4 w-4" />
@@ -50,7 +50,7 @@ export default function ServicesPage() {
                         <span className="text-lg font-medium tracking-tight">{s.name}</span>
                         <ArrowUpRight className="h-4 w-4 shrink-0 text-white/30 transition group-hover/s:rotate-45 group-hover/s:text-red" />
                       </span>
-                      <span className="mt-4 text-sm leading-relaxed text-white/50">{s.short}</span>
+                      <span className="mt-4 text-sm leading-relaxed text-white/65">{s.short}</span>
                     </Link>
                   </li>
                 ))}

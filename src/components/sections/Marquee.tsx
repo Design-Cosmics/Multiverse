@@ -24,7 +24,7 @@ export function Marquee({
   const row = [...items, ...items];
   const pill = clsx(
     "inline-flex items-center gap-2.5 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm transition-colors duration-300",
-    light ? "border-black/10 bg-white text-black/70" : "border-white/10 bg-white/[0.03] text-white/70",
+    light ? "border-black/10 bg-white text-black/70" : "border-white/10 bg-white/[0.03] text-white/80",
   );
   return (
     <div className={clsx("relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]", className)}>

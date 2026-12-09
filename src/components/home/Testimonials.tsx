@@ -31,7 +31,7 @@ export function Testimonials({ items }: { items: T[] }) {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <blockquote className="max-w-5xl text-[clamp(1.6rem,3.4vw,3rem)] font-medium leading-[1.12] tracking-[-0.03em] text-white/90">
+            <blockquote className="max-w-5xl text-statement font-medium leading-[1.12] tracking-[-0.03em] text-white/90">
               <span className="serif-accent text-red">“</span>
               {t.text}
               <span className="serif-accent text-red">”</span>
@@ -42,7 +42,7 @@ export function Testimonials({ items }: { items: T[] }) {
               </span>
               <span>
                 <span className="block font-semibold text-white">{t.name}</span>
-                <span className="block text-sm text-white/50">{t.role}, {t.company}</span>
+                <span className="block text-sm text-white/65">{t.role}, {t.company}</span>
               </span>
             </figcaption>
           </motion.figure>

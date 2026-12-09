@@ -6,19 +6,8 @@ import clsx from "clsx";
 import { Lock, RotateCw } from "lucide-react";
 import { PhoneFrame } from "./PhoneShowcase";
 import { CheckoutScreen, DashboardScreen, StatusBar } from "./phone-screens";
-import {
-  AppSite,
-  BACK_H,
-  BACK_W,
-  BusinessMobile,
-  BusinessSite,
-  CodeDeploy,
-  OrdersFeed,
-  SCREEN_H,
-  SCREEN_W,
-  SpeedScores,
-  StoreSite,
-} from "./web-screens";
+import { BACK_H, BACK_W, BusinessMobile, CodeDeploy, OrdersFeed, SCREEN_H, SCREEN_W, SpeedScores } from "./web-screens";
+import { AppSite, BusinessSite, StoreSite } from "./web-sites";
 
 export type WebSet = {
   id: string;
@@ -85,7 +74,7 @@ function Laptop({ url, children }: { url: string; children: ReactNode }) {
         <span className="absolute left-1/2 top-[4px] h-1 w-1 -translate-x-1/2 rounded-full bg-black/80" />
         <div className="overflow-hidden rounded-[6px] bg-black">
           <BrowserBar url={url} />
-          <div className="relative overflow-hidden [transform:translateZ(0)]" style={{ width: SCREEN_W, height: SCREEN_H }}>
+          <div className="pointer-events-auto relative overflow-hidden [transform:translateZ(0)]" style={{ width: SCREEN_W, height: SCREEN_H }}>
             {children}
             <span className="pointer-events-none absolute inset-0 z-[60] bg-[linear-gradient(120deg,rgba(255,255,255,0.07)_0%,transparent_30%)]" />
           </div>

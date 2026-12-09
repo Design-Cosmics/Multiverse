@@ -13,10 +13,10 @@ export function CTASection({
           <div className="grid-texture absolute inset-0 -z-10 opacity-50" />
           <div className="absolute -right-40 -top-40 -z-10 h-[34rem] w-[34rem] rounded-full border-[60px] border-red/10" data-parallax="0.2" />
           <div className="absolute -bottom-52 right-40 -z-10 h-[26rem] w-[26rem] rounded-full bg-red-deep/40 blur-3xl" />
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-red-soft" data-reveal="fade">Start a project</p>
-          <SplitHeading lines={title} className="mt-6 max-w-4xl text-[clamp(2.6rem,7vw,6.5rem)] text-white [&_.serif-accent]:text-red-soft" />
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-red-soft" data-reveal="fade">Start a project</p>
+          <SplitHeading lines={title} className="mt-6 max-w-4xl text-h2 text-white [&_.serif-accent]:text-red-soft" />
           <div className="mt-10 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between" data-reveal="up">
-            <p className="max-w-md text-lg text-white/70">{body}</p>
+            <p className="max-w-md text-lg text-white/80">{body}</p>
             <div className="flex flex-wrap gap-3">
               <Button href="/contact" variant="dark">Start your project</Button>
               <a href={`mailto:${site.email}`} className="btn-glass inline-flex items-center rounded-full border px-6 py-3.5 text-sm font-medium text-white/85 hover:text-white">

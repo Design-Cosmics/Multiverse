@@ -12,15 +12,15 @@ export function LegalPage({ title, href, intro, updated, sections }: { title: st
       <section className="bg-ink pb-28">
         <Container>
           <div className="mx-auto max-w-3xl">
-            <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/40">Last updated {updated}</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.18em] text-white/55">Last updated {updated}</p>
             <div className="mt-10 space-y-12">
               {sections.map((s, i) => (
                 <section key={s.title}>
-                  <h2 className="flex gap-4 text-2xl font-semibold tracking-tight">
+                  <h2 className="flex gap-4 text-h4 font-semibold tracking-tight">
                     <span className="font-mono text-sm text-red">{String(i + 1).padStart(2, "0")}</span>
                     {s.title}
                   </h2>
-                  <div className="mt-4 space-y-4 pl-9 leading-relaxed text-white/65 [&_a]:text-red-soft [&_a]:underline [&_a]:underline-offset-4 [&_li]:ml-4 [&_li]:list-disc [&_ul]:space-y-2">
+                  <div className="mt-4 space-y-4 pl-9 leading-relaxed text-white/80 [&_a]:text-red-soft [&_a]:underline [&_a]:underline-offset-4 [&_li]:ml-4 [&_li]:list-disc [&_ul]:space-y-2">
                     {s.body}
                   </div>
                 </section>

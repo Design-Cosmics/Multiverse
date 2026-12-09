@@ -47,7 +47,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         <dl className="mt-14 grid grid-cols-2 gap-6 border-t border-white/10 pt-8 sm:grid-cols-4">
           {[["Client", p.client], ["Duration", cs.duration], ["Team", cs.team], ["Year", p.year]].map(([k, v]) => (
             <div key={k} data-reveal="up">
-              <dt className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">{k}</dt>
+              <dt className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">{k}</dt>
               <dd className="mt-2 text-white/85">{v}</dd>
             </div>
           ))}
@@ -76,8 +76,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             {cs.approach.map((a, i) => (
               <div key={a.title} data-reveal="up" className="rounded-3xl border border-white/10 bg-white/[0.03] p-8">
                 <p className="font-mono text-xs text-red">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-8 text-2xl font-semibold tracking-tight">{a.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/60">{a.body}</p>
+                <h3 className="mt-8 text-h4 font-semibold tracking-tight">{a.title}</h3>
+                <p className="mt-3 leading-relaxed text-white/75">{a.body}</p>
               </div>
             ))}
           </div>
@@ -89,8 +89,8 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
           <div>
             <SectionHeading index="03" eyebrow="The solution" lines={["What we", <><span className="serif-accent text-red">shipped</span></>]} />
             <div className="mt-10" data-reveal="up">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Stack</p>
-              <ul className="mt-4 flex flex-wrap gap-2">{cs.stack.map((t) => <li key={t} className="rounded-full border border-white/10 px-3 py-1.5 text-sm text-white/70">{t}</li>)}</ul>
+              <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">Stack</p>
+              <ul className="mt-4 flex flex-wrap gap-2">{cs.stack.map((t) => <li key={t} className="rounded-full border border-white/10 px-3 py-1.5 text-sm text-white/80">{t}</li>)}</ul>
             </div>
           </div>
           <ul className="space-y-3">
@@ -106,12 +106,12 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
 
       <section className="relative bg-wine py-24 sm:py-32">
         <Container>
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-red-soft">04 · Results</p>
+          <p className="font-mono text-[12px] uppercase tracking-[0.22em] text-red-soft">04 · Results</p>
           <dl className="mt-12 grid gap-10 sm:grid-cols-3">
             {cs.results.map((r) => (
               <div key={r.label} data-reveal="up" className="border-t border-red/40 pt-6">
                 <dd className="text-[clamp(3rem,7vw,6rem)] font-semibold leading-none tracking-[-0.06em]"><Counter value={r.value} /></dd>
-                <dt className="mt-4 text-lg text-white/60">{r.label}</dt>
+                <dt className="mt-4 text-lg text-white/75">{r.label}</dt>
               </div>
             ))}
           </dl>
@@ -122,10 +122,10 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
         <section className="relative bg-wine py-24 sm:py-32">
           <Container>
             <figure data-reveal="up" className="max-w-5xl">
-              <blockquote className="text-[clamp(1.75rem,3.6vw,3.2rem)] font-medium leading-[1.12] tracking-[-0.03em]">
+              <blockquote className="text-statement font-medium leading-[1.12] tracking-[-0.03em]">
                 <span className="serif-accent text-red">“</span>{cs.quote.text}<span className="serif-accent text-red">”</span>
               </blockquote>
-              <figcaption className="mt-8"><span className="font-semibold">{cs.quote.name}</span> <span className="text-white/55">— {cs.quote.role}</span></figcaption>
+              <figcaption className="mt-8"><span className="font-semibold">{cs.quote.name}</span> <span className="text-white/70">— {cs.quote.role}</span></figcaption>
             </figure>
           </Container>
         </section>
@@ -134,7 +134,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
       <section className="bg-ink py-20">
         <Container className="grid gap-10 lg:grid-cols-2">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Services involved</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">Services involved</p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {serviceLinks.map(({ category, service }) => (
                 <li key={service.slug}><Link href={`/services/${category.slug}/${service.slug}`} className="btn-glass inline-flex items-center gap-1 rounded-full border px-4 py-2 text-sm hover:text-white">{service.name} <ArrowUpRight className="h-3.5 w-3.5" /></Link></li>
@@ -142,7 +142,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/case-studies
             </ul>
           </div>
           <Link href={`/case-studies/${next.slug}`} className="group rounded-3xl border border-white/10 p-8 transition hover:border-red/50">
-            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">Next case study</p>
+            <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/55">Next case study</p>
             <p className="mt-3 flex items-center justify-between gap-6 text-2xl font-semibold tracking-tight group-hover:text-red">{next.title}<ArrowUpRight className="h-6 w-6 shrink-0 transition group-hover:rotate-45" /></p>
           </Link>
         </Container>

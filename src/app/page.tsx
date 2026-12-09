@@ -46,10 +46,10 @@ export default function HomePage() {
       <section className="bg-ink py-28 sm:py-40">
         <Container>
           <Eyebrow index="00">Who we are</Eyebrow>
-          <p data-reveal="up" className="mt-10 max-w-6xl text-[clamp(1.75rem,3.9vw,3.6rem)] font-medium leading-[1.1] tracking-[-0.035em] text-white/90">
+          <p data-reveal="up" className="mt-10 max-w-6xl text-statement font-medium leading-[1.1] tracking-[-0.035em] text-white/90">
             Most companies hire five agencies and spend their time translating between them. We are the{" "}
             <span className="serif-accent text-red">one partner</span> that designs the brand, engineers the product,
-            wires in the AI and grows the audience — <span className="text-white/40">with every discipline held to the same number.</span>
+            wires in the AI and grows the audience — <span className="text-white/55">with every discipline held to the same number.</span>
           </p>
           <div className="mt-14 flex flex-wrap gap-3" data-reveal="up">
             <Button href="/about" variant="ghost">About us</Button>
@@ -87,13 +87,13 @@ export default function HomePage() {
             {techGroups.map((g, i) => (
               <div key={g.name} data-reveal="tilt" className="group bg-ink-2/80 p-8 transition-colors duration-500 hover:bg-white/[0.04]">
                 <div className="flex items-center justify-between">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/45">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/60">{String(i + 1).padStart(2, "0")}</p>
                   <span className="h-2 w-2 rounded-full bg-white/15 transition-colors group-hover:bg-red" />
                 </div>
-                <h3 className="mt-6 text-2xl font-semibold tracking-tight">{g.name}</h3>
+                <h3 className="mt-6 text-h4 font-semibold tracking-tight">{g.name}</h3>
                 <ul className="mt-6 flex flex-wrap gap-2">
                   {g.items.map((t) => (
-                    <li key={t} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/70">{t}</li>
+                    <li key={t} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white/80">{t}</li>
                   ))}
                 </ul>
               </div>
@@ -108,7 +108,7 @@ export default function HomePage() {
             ].map(([v, s, l]) => (
               <div key={l} data-reveal="up">
                 <p className="text-5xl font-semibold tracking-[-0.05em] sm:text-6xl"><Counter value={v} /><span className="text-red">{s}</span></p>
-                <p className="mt-2 text-sm text-white/55">{l}</p>
+                <p className="mt-2 text-sm text-white/70">{l}</p>
               </div>
             ))}
           </div>
@@ -185,8 +185,8 @@ export default function HomePage() {
               <div className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-ink p-8 transition-colors duration-500 hover:border-red/40">
                 <div className="absolute -right-16 -top-16 h-40 w-40 rounded-full bg-red/0 blur-2xl transition-colors duration-700 group-hover:bg-red/25" />
                 <p className="font-mono text-xs text-red">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="mt-10 text-2xl font-semibold tracking-tight">{r.title}</h3>
-                <p className="mt-3 leading-relaxed text-white/55">{r.body}</p>
+                <h3 className="mt-10 text-h4 font-semibold tracking-tight">{r.title}</h3>
+                <p className="mt-3 leading-relaxed text-white/70">{r.body}</p>
               </div>
               </Tilt>
               </div>

@@ -24,7 +24,7 @@ export function StudioClocks({ studios }: { studios: { city: string; tz: string 
         const open = hour >= 9 && hour < 19;
         return (
           <li key={s.city} className="glass rounded-2xl px-4 py-3.5">
-            <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-white/45">
+            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/60">
               <span className={open ? "h-1.5 w-1.5 animate-pulse-red rounded-full bg-red" : "h-1.5 w-1.5 rounded-full bg-white/25"} />
               {s.city}
             </p>
@@ -88,7 +88,7 @@ export function BackToTop() {
         if (lenis) lenis.scrollTo(0, { duration: 1.6 });
         else window.scrollTo({ top: 0, behavior: "smooth" });
       }}
-      className="group inline-flex items-center gap-3 text-xs text-white/50 transition-colors hover:text-white"
+      className="group inline-flex items-center gap-3 text-xs text-white/65 transition-colors hover:text-white"
     >
       Back to top
       <span className="btn-glass grid h-9 w-9 place-items-center rounded-full border transition-all duration-500 group-hover:btn-3d">

@@ -148,8 +148,8 @@ export function Header({ categories }: { categories: NavCategory[] }) {
               >
                 <span className="cta-glow inline-flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-4 pr-1.5 text-[13px] font-semibold sm:gap-2.5 sm:pl-5 sm:text-sm">
                   {/* full label where there is room; "Start" on small phones and on the crowded 1024–1279px range */}
-                  <RollText text="Start a project" className="hidden min-[400px]:inline-flex lg:hidden xl:inline-flex" />
-                  <RollText text="Start" className="min-[400px]:hidden lg:inline-flex xl:hidden" />
+                  <span className="hidden sm:inline-flex lg:hidden xl:inline-flex"><RollText text="Start a project" /></span>
+                  <span className="inline-flex sm:hidden lg:inline-flex xl:hidden"><RollText text="Start" /></span>
                   <span className="relative grid h-8 w-8 place-items-center overflow-hidden rounded-full bg-white text-red shadow-[0_2px_8px_rgba(0,0,0,0.3)] sm:h-9 sm:w-9">
                     {/* arrow flies out top-right, a new one flies in from bottom-left */}
                     <ArrowUpRight className="h-4 w-4 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-5 group-hover:-translate-y-5" strokeWidth={2.5} />
@@ -187,10 +187,10 @@ export function Header({ categories }: { categories: NavCategory[] }) {
                           onFocus={() => setActive(c.slug)}
                           className={clsx(
                             "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm transition-colors",
-                            active === c.slug ? "bg-white/[0.07] text-white" : "text-white/60 hover:text-white",
+                            active === c.slug ? "bg-white/[0.07] text-white" : "text-white/75 hover:text-white",
                           )}
                         >
-                          <span className={clsx("font-mono text-[10px]", active === c.slug ? "text-red" : "text-white/30")}>{c.code}</span>
+                          <span className={clsx("font-mono text-[11px]", active === c.slug ? "text-red" : "text-white/30")}>{c.code}</span>
                           {c.name}
                         </Link>
                       </li>
@@ -205,9 +205,9 @@ export function Header({ categories }: { categories: NavCategory[] }) {
                         exit={{ opacity: 0, x: -12 }}
                         transition={{ duration: 0.25 }}
                       >
-                        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-red">{activeCat.code}</p>
+                        <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-red">{activeCat.code}</p>
                         <p className="mt-2 text-2xl font-semibold tracking-tight">{activeCat.name}</p>
-                        <p className="mt-1 text-sm text-white/50">{activeCat.tagline}</p>
+                        <p className="mt-1 text-sm text-white/65">{activeCat.tagline}</p>
                         <ul className="mt-6 grid grid-cols-2 gap-1">
                           {activeCat.services.map((s) => (
                             <li key={s.slug}>
@@ -227,7 +227,7 @@ export function Header({ categories }: { categories: NavCategory[] }) {
                   <div className="relative m-3 overflow-hidden rounded-xl border border-red/25 bg-gradient-to-br from-[#4a0c14] via-[#2a080c] to-[#140507] p-6">
                     <div className="grid-texture absolute inset-0 opacity-60" />
                     <div className="relative flex h-full flex-col justify-between">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/80">Not sure where to start?</p>
+                      <p className="font-mono text-[12px] uppercase tracking-[0.2em] text-white/80">Not sure where to start?</p>
                       <div>
                         <p className="text-xl font-semibold leading-tight">Book a free 30-minute discovery call.</p>
                         <Link href="/contact" className="mt-4 inline-flex items-center gap-2 btn-3d rounded-full px-4 py-2 text-sm font-medium text-white">
@@ -292,10 +292,10 @@ function MobileNav({ categories }: { categories: NavCategory[] }) {
                   <li key={c.slug}>
                     <button
                       onClick={() => setOpen(open === c.slug ? null : c.slug)}
-                      className="flex w-full items-center justify-between py-2.5 text-left text-white/70"
+                      className="flex w-full items-center justify-between py-2.5 text-left text-white/80"
                       aria-expanded={open === c.slug}
                     >
-                      <span><span className="mr-3 font-mono text-[10px] text-red">{c.code}</span>{c.name}</span>
+                      <span><span className="mr-3 font-mono text-[11px] text-red">{c.code}</span>{c.name}</span>
                       <Plus className={clsx("h-4 w-4 transition-transform", open === c.slug && "rotate-45")} />
                     </button>
                     <AnimatePresence initial={false}>
@@ -304,7 +304,7 @@ function MobileNav({ categories }: { categories: NavCategory[] }) {
                           <li><Link href={`/services/${c.slug}`} className="block py-2 text-sm text-red">All {c.name}</Link></li>
                           {c.services.map((s) => (
                             <li key={s.slug}>
-                              <Link href={`/services/${c.slug}/${s.slug}`} className="block py-2 text-sm text-white/60">{s.name}</Link>
+                              <Link href={`/services/${c.slug}/${s.slug}`} className="block py-2 text-sm text-white/75">{s.name}</Link>
                             </li>
                           ))}
                         </motion.ul>
